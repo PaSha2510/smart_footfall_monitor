@@ -30,7 +30,10 @@ Desktop controls while running:
 
 import argparse
 import csv
+import math
+import glob
 import os
+from datetime import datetime
 import threading
 import time
 from collections import defaultdict, deque
@@ -55,6 +58,11 @@ from utils.csv_logger import CSVTelemetryLogger
 # ---------------------------------------------------------------------------
 STREAM_PORT = 8000
 SNAPSHOT_DIR = "snapshots"
+RECORDINGS_DIR = "recordings"
+
+# Counting noise filters
+DEBOUNCE_SECONDS = 1.0          # same person cannot be counted again on a line/zone within this time
+MIN_CROSSING_DISTANCE_PX = 12   # points closer than this to a line are treated as "on the line" (ignored)
 csv_path_global = None  # set in main(); used by phone history/download routes
 
 stream_lock = threading.Lock()
@@ -65,6 +73,7 @@ live_stats = {
     "fps": 0.0, "active_intrusions": 0, "paused": False,
     "tripwires": [], "zones": [],
     "occupancy": 0, "occupancy_limit": 0,
+    "recording": False, "source": "",
 }
 
 control_lock = threading.Lock()
@@ -80,6 +89,8 @@ control_state = {
     "add_finish": None,      # None | "finish" | "cancel"
     "undo_geometry": False,  # undo last pending point, or last completed zone/tripwire
     "occupancy_limit": 0,    # 0 = no limit
+    "record_toggle": False,  # start/stop recording
+    "switch_source": None,   # new video source requested from phone
 }
 
 flask_app = Flask(__name__)
@@ -256,6 +267,21 @@ def index():
             <a href="/download/snapshot" style="flex:1 1 auto;"><button class="secondary" style="width:100%;">Latest Snapshot</button></a>
           </div>
 
+          <div class="section-title">Recording</div>
+          <div class="btn-row">
+            <button id="btn-record" class="danger">Start Recording</button>
+          </div>
+
+          <div class="section-title">Video Source</div>
+          <div class="btn-row">
+            <select id="src-select" style="flex:1 1 60%;padding:10px;border-radius:8px;border:none;background:#222;color:#eee;font-size:14px;"></select>
+            <button id="btn-src" class="secondary">Switch Source</button>
+          </div>
+          <div class="btn-row">
+            <input id="src-custom" type="text" placeholder="or type a file path or camera index" style="flex:1 1 60%;padding:10px;border-radius:8px;border:none;background:#222;color:#eee;font-size:14px;">
+            <button id="btn-src-custom" class="secondary">Use Typed Source</button>
+          </div>
+
           <div class="section-title">App</div>
           <div class="btn-row">
             <button id="btn-close-app" class="danger">Close App</button>
@@ -404,6 +430,40 @@ def index():
           }
           document.getElementById('btn-history').addEventListener('click', loadHistory);
 
+          // ---- Recording ----
+          document.getElementById('btn-record').addEventListener('click', () => {
+            fetch('/control/record', { method: 'POST' });
+          });
+
+          // ---- Video source ----
+          function loadSources() {
+            fetch('/sources').then(r => r.json()).then(d => {
+              const sel = document.getElementById('src-select');
+              sel.innerHTML = '';
+              d.sources.forEach(s => {
+                const o = document.createElement('option');
+                o.value = s;
+                o.textContent = s === '0' ? 'Webcam 0' : (s === '1' ? 'Webcam 1' : s);
+                sel.appendChild(o);
+              });
+            });
+          }
+          function switchTo(src) {
+            fetch('/control/source', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ source: src })
+            }).then(r => r.json()).then(d => { alert(d.message || 'Switch requested'); });
+          }
+          document.getElementById('btn-src').addEventListener('click', () => {
+            switchTo(document.getElementById('src-select').value);
+          });
+          document.getElementById('btn-src-custom').addEventListener('click', () => {
+            const v = document.getElementById('src-custom').value.trim();
+            if (v) { switchTo(v); }
+          });
+          loadSources();
+
           // ---- Live stats polling ----
           async function pollStats() {
             try {
@@ -441,6 +501,7 @@ def index():
               document.getElementById('s-breach').textContent = data.active_intrusions;
               document.getElementById('s-tw').textContent = data.tripwires.length;
               document.getElementById('s-zn').textContent = data.zones.length;
+              document.getElementById('btn-record').textContent = data.recording ? 'Stop Recording' : 'Start Recording';
               document.getElementById('occ-text').textContent =
                 'Occupancy: ' + data.occupancy +
                 (data.occupancy_limit ? ' / limit ' + data.occupancy_limit : ' (no limit set)') +
@@ -631,6 +692,30 @@ def download_snapshot():
     if not files:
         return jsonify({"ok": False, "message": "No snapshots yet"}), 404
     return send_file(os.path.abspath(os.path.join(SNAPSHOT_DIR, files[-1])), as_attachment=True)
+
+
+@flask_app.route("/control/record", methods=["POST"])
+def control_record():
+    with control_lock:
+        control_state["record_toggle"] = True
+    return jsonify({"ok": True, "message": "Recording toggle requested"})
+
+
+@flask_app.route("/control/source", methods=["POST"])
+def control_source():
+    data = request.get_json(force=True, silent=True) or {}
+    src = str(data.get("source", "")).strip()
+    if not src:
+        return jsonify({"ok": False, "message": "No source given"}), 400
+    with control_lock:
+        control_state["switch_source"] = src
+    return jsonify({"ok": True, "message": "Switch requested. Counts will reset."})
+
+
+@flask_app.route("/sources")
+def sources():
+    files = sorted(glob.glob("*.mp4") + glob.glob("*.avi") + glob.glob("*.mov"))
+    return jsonify({"sources": ["0", "1"] + files})
 
 
 def start_stream_server():
@@ -825,7 +910,9 @@ def main():
     print(f"[INFO] Live stream + remote control available on your network at: "
           f"http://<this-pc-local-ip>:{STREAM_PORT}  (see README for how to find your IP)")
 
-    prev_side = {}                      # (tripwire_id, track_id) -> last signed side
+    prev_side = {}
+    last_cross_time = {}
+    last_intrusion_time = {}                      # (tripwire_id, track_id) -> last signed side
     in_zone_state = defaultdict(bool)   # (zone_id, track_id) -> was inside last time seen?
     trails = defaultdict(lambda: deque(maxlen=config.TRAIL_LENGTH))
 
@@ -836,6 +923,9 @@ def main():
     last_frame_for_pause = None
     pending_frame = first_frame
     occupancy = 0  # people currently inside: net IN-OUT at the first tripwire
+    recorder = None
+    recording_on = False
+    rec_path = None
 
     print("[INFO] Starting real-time monitoring. Press 'q' to quit, 'f' to toggle fullscreen.")
 
@@ -848,6 +938,10 @@ def main():
             paused_now = control_state["paused"]
             do_shutdown = control_state["shutdown_requested"]
             do_undo = control_state["undo_geometry"]
+            do_record = control_state["record_toggle"]
+            control_state["record_toggle"] = False
+            switch_req = control_state["switch_source"]
+            control_state["switch_source"] = None
             occ_limit = control_state["occupancy_limit"]
             control_state["undo_geometry"] = False
 
@@ -865,6 +959,46 @@ def main():
         if do_shutdown:
             print("[INFO] Shutdown requested via phone remote control.")
             break
+
+        if do_record:
+            if recording_on:
+                if recorder is not None:
+                    recorder.release()
+                    print(f"[INFO] Recording stopped: {rec_path}")
+                recorder = None
+                recording_on = False
+            else:
+                recording_on = True
+                print("[INFO] Recording on. File opens with the next processed frame.")
+
+        if switch_req:
+            new_src = int(switch_req) if switch_req.isdigit() else switch_req
+            print(f"[INFO] Switching video source to: {new_src}")
+            new_cap = cv2.VideoCapture(new_src)
+            ok_new, first_new = (new_cap.read() if new_cap.isOpened() else (False, None))
+            if not ok_new:
+                print(f"[ERROR] Could not open {new_src}. Keeping the current source.")
+                new_cap.release()
+            else:
+                if recorder is not None:
+                    recorder.release()
+                    print(f"[INFO] Recording stopped (source changed): {rec_path}")
+                recorder = None
+                recording_on = False
+                cap.release()
+                cap = new_cap
+                source = new_src
+                pending_frame = first_new
+                model = YOLO(weights)
+                prev_side.clear()
+                in_zone_state.clear()
+                trails.clear()
+                for tw in tripwires:
+                    tw["count_in"] = 0
+                    tw["count_out"] = 0
+                occupancy = 0
+                last_frame_for_pause = None
+                print("[INFO] Source switched. Counts and tracks reset; geometry kept.")
 
         if do_reset:
             for tw in tripwires:
@@ -965,6 +1099,10 @@ def main():
             pending_frame = None
         else:
             ret, frame = cap.read()
+            is_file = isinstance(source, str) and not source.lower().startswith("rtsp")
+            if not ret and is_file:
+                print("[INFO] End of stream.")
+                break
             if not ret:
                 print("[WARN] Frame read failed; retrying...")
                 for _ in range(5):
@@ -1028,18 +1166,25 @@ def main():
                     (lx1, ly1), (lx2, ly2) = tw["points"]
                     side = cross_product_side(anchor[0], anchor[1], lx1, ly1, lx2, ly2)
                     key = (tw["id"], track_id)
+                    line_len = math.hypot(lx2 - lx1, ly2 - ly1) or 1.0
+                    dist_px = abs(side) / line_len
+                    if dist_px < MIN_CROSSING_DISTANCE_PX and key in prev_side:
+                        continue  # too close to the line: ignore, keep the last confident side
                     if key in prev_side:
                         direction = crossing_direction(prev_side[key], side)
-                        if direction == "IN":
-                            tw["count_in"] += 1
-                            logger.log_crossing(track_id, "IN", tw["name"])
-                            if tripwires and tw is tripwires[0]:
-                                occupancy += 1
-                        elif direction == "OUT":
-                            tw["count_out"] += 1
-                            logger.log_crossing(track_id, "OUT", tw["name"])
-                            if tripwires and tw is tripwires[0]:
-                                occupancy = max(0, occupancy - 1)
+                        now_c = time.time()
+                        if direction and now_c - last_cross_time.get(key, -1e9) >= DEBOUNCE_SECONDS:
+                            last_cross_time[key] = now_c
+                            if direction == "IN":
+                                tw["count_in"] += 1
+                                logger.log_crossing(track_id, "IN", tw["name"])
+                                if tripwires and tw is tripwires[0]:
+                                    occupancy += 1
+                            elif direction == "OUT":
+                                tw["count_out"] += 1
+                                logger.log_crossing(track_id, "OUT", tw["name"])
+                                if tripwires and tw is tripwires[0]:
+                                    occupancy = max(0, occupancy - 1)
                     prev_side[key] = side
 
                 zone_alert = False
@@ -1047,10 +1192,13 @@ def main():
                     inside = point_in_polygon_ray_casting(anchor, z["points"])
                     key = (z["id"], track_id)
                     if inside and not in_zone_state[key]:
-                        logger.log_intrusion(track_id, z["name"])
-                        zone_alert = True
-                        latency_ms = (time.time() - frame_start) * 1000.0
-                        breach_latencies_ms.append(latency_ms)
+                        now_z = time.time()
+                        if now_z - last_intrusion_time.get(key, -1e9) >= DEBOUNCE_SECONDS:
+                            last_intrusion_time[key] = now_z
+                            logger.log_intrusion(track_id, z["name"])
+                            zone_alert = True
+                            latency_ms = (time.time() - frame_start) * 1000.0
+                            breach_latencies_ms.append(latency_ms)
                     in_zone_state[key] = inside
                     zone_alert = zone_alert or inside
                     if inside:
@@ -1106,6 +1254,19 @@ def main():
             cv2.imwrite(fpath, annotated)
             print(f"[INFO] Snapshot saved via phone remote control: {fpath}")
 
+        if recording_on:
+            if recorder is None:
+                os.makedirs(RECORDINGS_DIR, exist_ok=True)
+                rec_path = os.path.join(RECORDINGS_DIR,
+                                        f"rec_{datetime.now().strftime('%Y%m%d_%H%M%S')}.mp4")
+                src_fps = cap.get(cv2.CAP_PROP_FPS) or 0
+                rec_fps = src_fps if 1 <= src_fps <= 60 else 15.0
+                h, w = annotated.shape[:2]
+                recorder = cv2.VideoWriter(rec_path, cv2.VideoWriter_fourcc(*"mp4v"),
+                                           rec_fps, (w, h))
+                print(f"[INFO] Recording started: {rec_path}")
+            recorder.write(annotated)
+
         last_frame_for_pause = annotated.copy()
 
         with stats_lock:
@@ -1113,6 +1274,8 @@ def main():
             live_stats["active_intrusions"] = total_active
             live_stats["occupancy"] = occupancy
             live_stats["occupancy_limit"] = occ_limit
+            live_stats["recording"] = recording_on
+            live_stats["source"] = str(source)
             live_stats["paused"] = False
             live_stats["tripwires"] = [{"name": tw["name"], "count_in": tw["count_in"],
                                           "count_out": tw["count_out"]} for tw in tripwires]
@@ -1129,11 +1292,17 @@ def main():
         key = cv2.waitKey(1) & 0xFF
         if key == ord("q"):
             break
+        elif key == ord("v"):
+            with control_lock:
+                control_state["record_toggle"] = True
         elif key == ord("f"):
             desktop_fullscreen = not desktop_fullscreen
             prop = cv2.WINDOW_FULLSCREEN if desktop_fullscreen else cv2.WINDOW_NORMAL
             cv2.setWindowProperty(config.WINDOW_NAME, cv2.WND_PROP_FULLSCREEN, prop)
 
+    if recorder is not None:
+        recorder.release()
+        print(f"[INFO] Recording saved: {rec_path}")
     cap.release()
     cv2.destroyAllWindows()
     logger.close()

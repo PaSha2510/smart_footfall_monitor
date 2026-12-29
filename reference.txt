@@ -1,0 +1,3090 @@
+                          A Project Report on
+
+“ RetailSync – Smart Retail and Point of Sale System “
+                          Submi ed to
+                     DR. MANMOHAN SINGH
+               BENGALURU CITY UNIVERSITY, BENGALURU
+
+
+
+
+     In Par al Fulﬁlment of the Requirement for the Award of Degree
+           Bachelor of computer applica on
+                                   in
+                        Computer Science
+
+
+
+
+                             Submi ed by:
+
+                    Mohammed Faizaan Shariﬀ
+                          (U18UZ24S0114)
+
+
+
+
+                         Under the Guidance of
+
+                       Abhishek Gowda M
+                     Faculty of Computer Science
+         Department of Studies & Research in Computer Science
+         DR. MANMOHAN SINGH BENGALURU CITY UNIVERSITY
+              Central College Campus, Bengaluru-560001
+                 DR. MANMOHAN SINGH BENGALURU CITY UNIVERSITY, BENGALURU
+              Dr. AMBEDKAR VEEDHI, CENTRAL COLLEGE CAMPUS, BENGALURU – 560001
+
+
+                              DEPARTMENT OF COMPUTER SCIENCE
+
+
+                                     CERTIFICATE
+This is to cer fy that project work en tled “RetailSync – Smart Retail and Point of Sale
+System” has been successfully carried out by Mohammed Faizaan Shariﬀ bearing Reg
+Numbers U18UZ24S0114 student of Fi h Semester BCA. This Project is submi ed in par al
+fulﬁlment for the award of degree in Bachelor of Computer Applica ons by Dr. Manmohan
+Singh Bengaluru City University Bengaluru for the academic year 2026-2027. It is cer ﬁed
+that all correc ons/sugges ons indicated for internal assessment have been incorporated in
+the report deposited in the department. The project report has been approved as it sa sﬁes
+the academic requirements in respect of project work prescribed for the said degree.
+
+
+
+
+Signature of the Guide                                         Signature of UG Coordinator
+
+Abhishek Gowda M                                              Prof.Lakshmipathi C G
+Department of S & R in CS,                                    UG Coordinator,
+Dr. Manmohan Singh                                            Dr. Manmohan Singh
+Bengaluru City University                                     Bengaluru City University
+Bengaluru-001                                                 Bengaluru-001
+
+Signature of the Examiners:
+
+1.
+
+2.
+                                      DECLARATION
+
+
+I, Mohammed Faizaan Shariﬀ, hereby declare that the project en tled “RetailSync – Smart
+Retail and Point of Sale System” submi ed to Dr. Manmohan Singh Bengaluru City University,
+Bengaluru in par al fulﬁlment for the Degree of Bachelor of Computer Applica on in
+Computer Science is the original work carried out by me under the guidance of Abhishek
+Gowda M, Department of Computer Science, Dr. Manmohan Singh Bengaluru City
+University. This project or part thereof has not been previously formed the basis for the award
+of other degree, diploma or other tle in this or any other university.
+
+
+
+
+Mohammed Faizaan Shariﬀ
+   (U18UZ24S0114)
+                                  ACKNOWLEDGEMENT
+
+
+The successful comple on of any work will not complete if all those who have
+
+helped in carrying out the work are not thanked. I take this opportunity to thank all those who
+have helped me in carrying out this project work eﬀec vely and on me.
+
+I wish to thank the project guide Abhishek Gowda M, faculty of Department of Computer
+Science, Dr. Manmohan Singh Bengaluru City University, Bengaluru, who has given us the
+adequate guidance in carrying out this project work successfully.
+
+I wish to thank Prof. Lakshmipathi C G, Coordinator of Department of Computer Science, Dr.
+Manmohan Singh Bengaluru City University, Bengaluru for his sincere coopera on and for
+providing all the facili es, encouragement and mely help he has extended to us required to
+carry out this project work.
+
+I also thank all the facul es of our department who supported directly and indirectly for the
+successful comple on of this project work.
+
+I express the gra tude to my beloved family members and friends for this valuable
+
+support. I take this opportunity to thank all my friends and all those who had encouraged me
+to complete my project successfully.
+
+
+
+
+Mohammed Faizaan Shariﬀ
+
+   (U18UZ24S0114)
+                                         ABSTRACT
+
+
+
+Traditional retail operations often rely on manual processes for billing, inventory tracking,
+customer management and sales monitoring, which can lead to calculation errors,
+inefficient stock management, disorganized records and time-consuming business
+operations. This project presents SmartPOS, a web-based Point of Sale (POS) system
+designed to simplify and streamline everyday retail activities through a centralized digital
+platform. The system enables users to manage products, maintain inventory records,
+process customer transactions and monitor sales through an integrated billing interface.
+
+It supports barcode-based product identification, automated bill calculations, multiple
+payment methods and sales record management. The application also provides customer
+management, inventory monitoring, sales reports and notifications to help businesses keep
+track of their daily operations. Role-based access control allows different levels of access for
+administrators, managers and cashiers, helping maintain organized and secure operations.
+
+The application is developed using React for the frontend, Node.js and Express.js for
+backend services, Prisma ORM for database interaction and Supabase PostgreSQL for data
+storage. It also incorporates authentication, business settings, receipt customization,
+payment management and sales return and exchange functionality. The system aims to
+reduce manual effort, improve billing efficiency, maintain accurate business records and
+provide a more organized approach to retail management.
+
+Keywords: SmartPOS, Point of Sale, Retail Billing, Inventory Management, Barcode
+Scanning, React, Node.js, Express.js, Prisma ORM, Supabase PostgreSQL, Sales Management.
+          TABLE OF CONTENTS
+SL. NO.           CONTENTS              PAGE NO.
+
+  1               Introduction            1–8
+
+  2              System Analysis          9–12
+
+  3           System Requirements        13–16
+
+  4              System Design           17–39
+
+  5         Implementation and Coding    40–58
+
+  6                  Testing             59–69
+
+  7                  Result              70–76
+
+  8               Future Scope            76-78
+
+  9                Conclusion              78
+
+  10               References              79
+                 LIST OF TABLES
+
+SL. NO.            TABLE NAMES                 PAGE NO.
+
+  1       Hardware and Software Requirements      16
+
+  2              Major Database Table             26
+
+  3              Implementation table             40
+
+  4           Functions and Security Table        58
+
+  5             Environment Test Table            62
+
+  6           Authentication Testing Table        63
+
+  7       Category Management Testing Table       64
+
+  8            POS Billing Testing Table          65
+
+  9       Inventory Management Testing Table      65
+
+  10      Customer Management Testing Table       66
+
+  11        Sales and Reports Testing Table       67
+                LIST OF FIGURES
+SL.NO               FIGURE NAME                      PAGE.NO
+
+ 4.1          System Architecture Diagram              19
+
+4.2.1          Level 0 Data Flow Diagram               23
+
+4.2.2          Level 1 Data Flow Diagram               24
+
+ 4.3               Use Case Diagram                    25
+
+4.4.2          Entity Relationship Diagram             27
+
+4.5.1   Login and Registration Interface Flowchart     30
+
+4.6.1        POS Billing Process Flowchart             34
+
+4.6.2      Inventory Update Process Flowchart          35
+     LIST OF ABRIVATIONS
+Abbreviation                 Full Form
+
+    POS                     Point of Sale
+
+    UI                     User Interface
+
+    UX                    User Experience
+
+   HTML             HyperText Markup Language
+
+    CSS                Cascading Style Sheets
+
+    JS                       JavaScript
+
+    API           Application Programming Interface
+
+   REST            Representational State Transfer
+
+   HTTP              HyperText Transfer Protocol
+
+   JWT                    JSON Web Token
+
+    OTP                  One-Time Password
+
+   DBMS             Database Management System
+
+    SQL              Structured Query Language
+
+   ORM               Object-Relational Mapping
+
+   CRUD            Create, Read, Update and Delete
+
+   URL                Uniform Resource Locator
+
+   JSON              JavaScript Object Notation
+
+    PDF              Portable Document Format
+
+   SMTP             Simple Mail Transfer Protocol
+
+    GST                Goods and Services Tax
+
+    UPI              Unified Payments Interface
+
+    IDE          Integrated Development Environment
+
+   RAM                Random Access Memory
+
+   CPU                 Central Processing Unit
+  RetailSync
+
+
+
+                                      CHAPTER 1
+                                   INTRODUCTION
+1.1 Introduction
+
+RetailSync – Smart Retail and Point of Sale System is a software application designed to make
+everyday retail activities faster, more organised, and reliable. Retail stores handle several
+activities simultaneously, including product sales, billing, stock checking, and maintaining
+transaction records. Performing these tasks manually can consume time and lead to errors.
+RetailSync aims to bring these essential activities together through a single digital platform.
+
+In many small and medium-sized retail businesses, sales and inventory details are recorded using
+paper registers or separate tools. These methods can make it difficult to find information quickly,
+track available products, and maintain accurate records. Repeated data entry may also cause
+mistakes. A centralised system can reduce these difficulties by keeping important retail
+information organised and easily accessible.
+
+Overall, RetailSync offers a practical digital solution for retail stores seeking a simpler way to
+handle billing and track products and sales. By bringing key activities into one platform, the
+system aims to improve efficiency, accuracy, and accessibility of information. The project
+demonstrates how software can support everyday retail activities and contribute to a more
+organised and convenient shopping and selling experience.
+
+1.2 Problem Definition
+
+Retail businesses face several challenges in managing their daily operations, particularly in
+billing, inventory management, sales tracking, and maintaining product records. Many small and
+medium-sized retail stores still depend on manual methods or disconnected software applications
+to perform these activities. Such approaches make business operations time-consuming, less
+organised, and difficult to manage efficiently.
+
+One of the major problems in traditional retail management is the manual billing process.
+Preparing bills, calculating product prices, applying discounts, and calculating final amounts
+manually can lead to calculation errors. These mistakes may affect customer satisfaction and
+create difficulties in maintaining accurate sales records.
+
+Inventory management is another significant challenge faced by retail businesses. Store owners
+may find it difficult to monitor available stock, identify low-stock products, and maintain
+
+
+ Department of S&R CS, DR. MSBCU                1                                           2026-27
+  RetailSync
+
+
+updated product information. Without proper inventory tracking, businesses may experience
+product shortages, excess stock, and difficulties in planning future purchases.
+
+Maintaining sales and transaction records manually also creates several problems. Finding
+previous transaction details, checking daily sales, and analysing business performance can
+require considerable time and effort. Poor record management may result in missing information,
+duplicate entries, and inaccurate reports.
+
+Small and medium-sized retailers may also face difficulties in adopting expensive or complicated
+management solutions. They require an affordable, accessible, and user-friendly system that can
+handle essential retail activities without requiring extensive technical knowledge.
+
+Therefore, there is a need for RetailSync, an integrated retail management and point of sale
+system that simplifies billing, maintains product and inventory records, tracks sales transactions,
+and provides organised information. The proposed system aims to reduce manual effort,
+minimise errors, improve operational efficiency, and support better management of daily retail
+activities.
+
+1.3 Objectives of the project
+The primary objective of the RetailSync – Smart Retail and Point of Sale System is to develop an
+integrated software application that simplifies and improves the daily operations of retail businesses.
+The system aims to provide a centralised platform for managing billing, products, inventory, sales
+transactions, and customer information.
+
+The specific objectives of the RetailSync project are listed below:
+
+1. User-Friendly Interface: To develop a simple, interactive, and easy-to-use interface for
+   efficient system operation.
+2. User Authentication: To implement a secure login and authentication mechanism for
+   authorised users.
+3. Product Management: To maintain product details, including product name, category,
+   price, and quantity.
+4. Billing Management: To simplify the billing process by generating accurate customer bills
+   through the POS system.
+5. Automated Calculations: To automate price calculations, discounts, taxes, and final bill
+   amounts.
+6. Inventory Management: To maintain and manage product stock information systematically.
+7. Stock Monitoring: To track product availability and identify products with low stock levels.
+8. Automatic Stock Updates: To update inventory quantities automatically after successful
+   sales transactions.
+
+
+ Department of S&R CS, DR. MSBCU                  2                                             2026-27
+  RetailSync
+
+
+9. Sales Management: To maintain detailed records of sales and transaction activities.
+10. Sales Reporting: To generate organised sales reports for analysing business performance.
+11. Error Reduction: To minimise manual errors in billing, calculations, and inventory
+    maintenance.
+12. Customer Management: To maintain relevant customer information and transaction details.
+13. Data Accessibility: To provide quick and convenient access to important business
+    information.
+14. Time Efficiency: To reduce repetitive manual activities and improve the speed of daily retail
+    operations.
+15. Integrated Management: To combine billing, inventory, product, and sales management
+    into a single platform for better coordination and efficiency.
+
+1.4 Scope of the project
+
+The scope of the RetailSync project is to develop an integrated Smart Retail and Point of Sale
+(POS) system that helps retail businesses manage their daily operations efficiently. The system
+focuses on simplifying important activities such as billing, product management, inventory
+tracking, sales recording, and maintaining business information through a centralised digital
+platform.
+
+User authentication is included to provide controlled access to the application. The system is
+designed to allow authorised users to access relevant functions based on the implemented access
+permissions. A simple and user-friendly interface helps users perform their activities without
+requiring advanced technical knowledge.
+
+The scope of RetailSync is primarily focused on small and medium-sized retail businesses that
+require a convenient solution for handling routine store operations. The application aims to
+reduce repetitive work, improve data accuracy, save time, and maintain organised business
+records. It can also serve as a foundation for adding further features according to future business
+requirements.
+
+1.5 Existing system
+In the existing system, many small and medium-sized retail businesses manage their daily operations
+using traditional manual methods or basic computer applications. Activities such as product entry,
+billing, stock maintenance, and sales recording are often performed separately. These methods require
+considerable manual effort and make it difficult to maintain all business information in an organised
+manner.
+
+Overall, the existing system lacks proper integration between billing, product information,
+inventory, and sales records. Managing these activities separately increases workload, reduces
+
+ Department of S&R CS, DR. MSBCU                3                                            2026-27
+  RetailSync
+
+
+efficiency, and creates difficulties in accessing accurate information. Therefore, there is a need
+for an integrated solution like RetailSync that combines essential retail operations into a single
+digital platform and helps improve accuracy, accessibility, and operational efficiency.
+
+1.6 Limitation of the existing system
+
+The existing retail management system has several limitations due to its dependence on manual
+processes and disconnected applications. These limitations affect the speed, accuracy, and
+efficiency of daily retail operations. Some of the major limitations are listed below:
+
+   1. Time-Consuming Operations: Manual billing, product entry, and stock updates require
+      more time and effort.
+   2. Human Errors: Manual calculations and data entry may lead to incorrect bills, pricing
+      errors, and inaccurate records.
+   3. Difficult Inventory Tracking: Monitoring available stock and identifying low-stock
+      products becomes difficult when records are maintained manually.
+   4. Poor Record Management: Maintaining and retrieving previous sales and transaction
+      details can be challenging.
+   5. Lack of Integration: Billing, inventory, product details, and sales records are often
+      maintained separately, resulting in data inconsistencies.
+   6. Limited Reporting Facilities: Preparing daily sales summaries and analysing business
+      performance requires additional manual work.
+   7. Reduced Operational Efficiency: Repetitive tasks and the absence of automation increase
+      workload and may cause delays in customer service.
+
+Due to these limitations, the existing system is not sufficient to meet the growing requirements of
+modern retail businesses. The lack of automation, proper integration, and accurate record
+maintenance creates difficulties in managing daily operations. Therefore, an improved and
+centralised solution like RetailSync is required to overcome these challenges and provide a more
+efficient, reliable, and user-friendly approach to retail management.
+
+
+
+1.7 Proposed System
+
+The proposed system, RetailSync – Smart Retail and Point of Sale System, is designed to
+overcome the limitations of the existing retail management methods by providing an integrated
+digital platform for managing daily retail operations. The system combines essential activities
+such as product management, billing, inventory tracking, sales recording, and report generation
+into a single application. It aims to improve efficiency, accuracy, and convenience in retail
+businesses.
+
+ Department of S&R CS, DR. MSBCU               4                                          2026-27
+  RetailSync
+
+
+The proposed system incorporates user authentication to provide controlled access to the
+application. Its user-friendly interface is designed to make navigation and daily operations
+simple for authorised users. By maintaining business information in a centralised system,
+RetailSync reduces repetitive data entry, improves information accessibility, and helps maintain
+consistency across different retail activities.
+
+1.8 Advantages of the Proposed System
+
+The proposed RetailSync system offers several advantages over traditional retail management
+methods. It provides an integrated platform for managing billing, products, inventory, and sales
+transactions. By automating routine activities and maintaining organised digital records, the
+system helps reduce manual effort, improve accuracy, save time, and increase the overall
+efficiency of retail operations.
+
+The major advantages of the proposed system are listed below:
+
+   1. User-Friendly Interface: Provides a simple and easy-to-use interface for smooth
+       navigation and operation.
+   2. Faster Billing: Enables users to generate customer bills quickly through the Point of Sale
+       (POS) module.
+   3. Accurate Calculations: Automatically calculates product prices, discounts, taxes, and
+       total bill amounts.
+   4. Reduced Human Errors: Minimises mistakes associated with manual calculations and
+       data entry.
+   5. Efficient Product Management: Allows users to add, update, view, and maintain
+       product information easily.
+   6. Better Inventory Control: Helps maintain accurate and organised product stock records.
+   7. Automatic Stock Updates: Updates product quantities automatically after successful
+       sales transactions.
+   8. Low-Stock Monitoring: Helps identify products with low stock levels and supports
+       timely restocking.
+   9. Centralised Data Management: Maintains important retail information within a single
+       application.
+   10. Improved Sales Tracking: Maintains detailed records of sales and customer
+       transactions.
+   11. Easy Report Generation: Provides organised sales and inventory information for
+       business analysis.
+   12. Time Saving: Reduces repetitive manual activities and improves the speed of daily
+       operations.
+   13. Secure Access: Provides user authentication to prevent unauthorised access to the
+       application.
+
+
+ Department of S&R CS, DR. MSBCU              5                                         2026-27
+    RetailSync
+
+
+
+                                       CHAPTER 2
+                                 SYSTEM ANALYSIS
+2.1 Existing System
+
+The existing retail management process involves the use of manual methods, basic computer
+applications, spreadsheets, or separate software tools to manage daily business activities. Retail
+businesses use these methods to maintain product information, process customer bills, track
+inventory, record sales transactions, and prepare business reports. These approaches help
+retailers perform basic operations but may require additional effort to manage information
+efficiently.
+
+The following limitations may be present in basic retail management systems or workflows that
+do not integrate essential management facilities:
+
+•     Manual billing process: Preparing customer bills and calculating total amounts manually can
+      be time-consuming and may lead to errors.
+•     Difficult inventory tracking: Monitoring available stock and identifying low-stock products
+      can be challenging.
+•     Inaccurate stock records: Delays in updating product quantities may result in differences
+      between actual and recorded stock.
+•     Fragmented retail operations: Product management, billing, inventory, and sales activities
+      may be handled through separate processes.
+•     Increased administrative workload: Maintaining product details, recording transactions, and
+      preparing reports may require additional effort.
+•     Limited sales analysis: Understanding daily sales performance and reviewing previous
+      transactions may be difficult without organised reports.
+•     Poor record management: Maintaining and retrieving previous billing and transaction details
+      can become complicated.
+•     Repetitive data entry: Entering the same product or transaction information in multiple places
+      increases workload and the possibility of errors.
+•     Limited information accessibility: Finding accurate product, inventory, and sales information
+      may take additional time.
+•     Security and access-control concerns: Systems without suitable authentication and access
+      permissions may expose business information to unauthorised users.
+
+These limitations do not apply to every existing retail management platform. Many modern
+systems already provide automated billing, inventory tracking, reporting, and integrated business
+functions. The main concern addressed by this project is the need to integrate product
+
+    Department of S&R CS, DR. MSBCU             6                                          2026-27
+    RetailSync
+
+
+management, POS billing, inventory updates, sales tracking, secure access, and reporting within
+a single platform.
+
+Therefore, an integrated retail management solution is proposed to reduce fragmented
+workflows, organise business information, simplify daily operations, and provide retailers with a
+more efficient approach to managing their businesses.
+
+2.2 Proposed System
+
+The proposed system, RetailSync – Smart Retail and Point of Sale System, is designed to
+provide an integrated environment for managing daily retail operations and improving business
+efficiency. The system combines user management, product management, point of sale billing,
+inventory tracking, sales transactions, customer information, and report generation within a
+single platform.
+
+The platform provides a structured user environment with controlled access to the available
+functions. Authorized users can access the features required for their responsibilities. This
+separation helps organize retail activities and supports secure access to important business
+information.
+
+The platform incorporates user authentication to provide controlled access to the application.
+Login functionality helps ensure that only authorized users can access protected system features.
+Product information, inventory details, sales transactions, and customer records are maintained in
+a centralized database environment. Appropriate access controls help protect business
+information and reduce unauthorized access.
+
+The reporting component allows authorized users to examine sales information, review inventory
+details, and generate useful business reports. These facilities help reduce repetitive reporting
+work and provide an organized record of retail activities. Depending on the implemented
+functionality, reports can also be made available in supported formats for documentation and
+further analysis.
+
+The major features and advantages of the proposed system are described below:
+
+•     Centralized Platform: Essential retail functions are available through a common
+      application.
+•     User Authentication: Provides controlled access to the system through secure login
+      functionality.
+•     Product Management: Allows users to add, update, view, and maintain product
+      information.
+•     POS Billing: Enables users to process customer purchases and generate bills efficiently.
+
+    Department of S&R CS, DR. MSBCU             7                                         2026-27
+    RetailSync
+
+
+•     Automated Calculations: Automatically calculates product totals, discounts, taxes, and final
+      bill amounts.
+•     Inventory Management: Maintains organized product stock information within the system.
+•     Automatic Stock Updates: Updates product quantities after successful sales transactions.
+•     Low-Stock Monitoring: Helps identify products with insufficient stock and supports timely
+      restocking.
+•     Sales Tracking: Maintains transaction records and provides access to previous sales
+      information.
+•     Customer Information Management: Supports the maintenance of relevant customer
+      details and purchase records.
+•     Structured Record Keeping: Maintains product, inventory, billing, and sales information in
+      an organized database.
+•     Report Generation: Provides sales and inventory summaries for business analysis and
+      decision-making.
+•     Improved Data Accessibility: Allows authorized users to retrieve important business
+      information conveniently.
+•     Reduced Administrative Effort: Integrating common retail activities reduces dependence
+      on separate tools and repetitive manual procedures.
+•     Improved Operational Efficiency: Combines essential retail activities to save time,
+      minimize errors, and improve overall business operations.
+
+Overall, RetailSync aims to improve the organization and management of retail businesses by
+combining product management, POS billing, inventory tracking, sales transactions, and
+reporting in a unified system. The platform is intended to reduce manual effort, improve billing
+accuracy, maintain organized business records, and support better inventory control. By
+providing a centralized and user-friendly environment, RetailSync offers a practical digital
+solution for managing everyday retail operations efficiently.
+
+
+
+
+    Department of S&R CS, DR. MSBCU             8                                        2026-27
+    RetailSync
+
+
+
+                                        CHAPTER 3
+                          SYSTEM REQUIRENMENTS
+3.1 Hardware Requirement
+
+Hardware requirements specify the physical components needed to develop, execute, and use the
+RetailSync application. Since the platform is a web-based retail management and Point of Sale
+(POS) system, the hardware should support web development, database operations, browser
+execution, billing operations, and inventory management.
+
+The following hardware specifications are suggested for development and normal use of the
+system. They are recommended specifications, not benchmark results measured from the
+application.
+
+Hardware Specification:
+
+•     Processor: Intel Core i3 or equivalent and above; Intel Core i5 or equivalent recommended
+      for development.
+•     Clock Speed: 2.0 GHz or higher recommended.
+•     RAM: Minimum 8 GB; 16 GB recommended for development and multitasking.
+•     Storage: Minimum 10 GB of available storage for project files, dependencies, and
+      development tools, excluding additional database and log storage.
+•     Monitor: Standard LCD or LED monitor with a suitable screen resolution.
+•     Keyboard: Standard compatible keyboard.
+•     Mouse: Standard compatible mouse or equivalent pointing device.
+•     Barcode Scanner: A compatible barcode scanner may be used for faster product
+      identification and billing, depending on the implemented configuration.
+•     Printer: A compatible receipt printer may be required for printing customer bills and
+      transaction receipts.
+•     Internet Connection: A stable internet connection is required for accessing the web
+      application, database services, authentication services, and other configured online services.
+
+Student/Customer-side hardware requirements:
+
+Customers require no special hardware to use the retail store's billing services. For in-store
+transactions, they interact with the retailer's billing counter and receive printed or digital bills,
+depending on the available facilities.
+
+
+
+
+    Department of S&R CS, DR. MSBCU              9                                             2026-27
+    RetailSync
+
+
+Retail Staff-side hardware requirements:
+
+Retail staff require a computer or compatible device with a supported web browser and internet
+connectivity to access the application, manage products, process customer bills, update
+inventory, and review sales transactions. A barcode scanner and receipt printer can be used to
+improve billing convenience where supported.
+
+Administrator-side hardware requirements:
+
+Administrators require a compatible computer with a supported web browser and internet access
+to manage user accounts, control access permissions, maintain system information, monitor retail
+activities, and access available reports.
+
+3.2 Software Requirement
+
+Software requirements describe the operating environment, programming technologies,
+frameworks, database systems, and supporting tools required to develop and operate RetailSync.
+
+The principal software requirements and technologies used in the project are listed below.
+
+1. Operating System
+
+The application can be developed and accessed using a compatible operating system, such as
+Windows, Linux, or macOS, provided that the required runtime, development tools, and web
+browser are supported.
+
+2. Frontend Technologies
+
+•     React: Used to build the user interface through reusable components.
+•     JavaScript: Used to implement frontend functionality and application logic.
+•     HTML: Used to define the structure and content of the web application.
+•     CSS: Used to design the layout, styling, and appearance of the user interface.
+
+3. Development and Build Environment
+
+•     Vite: Used as the frontend development and build environment.
+•     Node.js: Used as the JavaScript runtime environment for executing development tools and
+      project scripts.
+•     npm: Used to install, manage, and maintain project dependencies.
+•     Visual Studio Code: Used as the code editor for developing, modifying, and managing the
+      project source code.
+
+    Department of S&R CS, DR. MSBCU             10                                      2026-27
+    RetailSync
+
+
+4. Database Management System
+
+•     Supabase PostgreSQL: Used to store structured application information, including user
+      profiles, product details, categories, inventory records, sales transactions, billing information,
+      and customer details.
+•     Prisma ORM: Can be used to communicate with the PostgreSQL database through
+      structured database queries and data models.
+
+5. Authentication and Authorization
+
+The application supports user authentication to provide controlled access to the system. Login
+functionality helps ensure that only authorized users can access protected application features.
+Role-based access permissions can be used to separate administrative and retail staff operations
+and protect important business information.
+
+6. Backend Technologies and Services
+
+•     Node.js: Used as the server-side JavaScript runtime environment.
+•     Express.js: Used to develop backend APIs and handle application requests.
+•     REST API: Used for communication between the frontend and backend services.
+•     Supabase: Used as the PostgreSQL database service for storing and retrieving application
+      data.
+
+7. Web Browser
+
+A modern web browser, such as Google Chrome, Microsoft Edge, or Mozilla Firefox, is required
+to access the application. The browser provides the environment for users to interact with billing,
+product management, inventory tracking, and reporting features.
+
+8. Billing and Reporting
+
+The platform provides facilities for generating customer bills and maintaining sales transaction
+records. Supported reporting and export functionalities can be used to review sales information,
+inventory details, and other relevant business records in the available formats.
+
+9. Security and Data Protection
+
+The system uses authentication mechanisms, backend validation, and database access controls to
+protect business information. Appropriate authorization checks help restrict access to sensitive
+product, inventory, customer, and transaction records. Server-side processing is used for
+important operations to improve data consistency and reduce unauthorized modifications.
+
+
+    Department of S&R CS, DR. MSBCU               11                                          2026-27
+  RetailSync
+
+
+The actual software environment depends on the project's configured dependencies, database
+connection, application settings, and deployment environment.
+
+3.3 Summary of System Requirement
+
+Hardware and Software Requirements of RetailSync
+
+                Component                                       Requirement
+                 Processor                          Intel Core i3 or equivalent and higher
+                   RAM                              8 GB minimum; 16 GB recommended
+                                                  10 GB available for development files and
+                  Storage
+                                                                 dependencies
+             Operating System                            Windows, Linux, or macOS
+                 Frontend                              React, JavaScript, HTML, CSS
+          Application Framework                                React with Vite
+                Build Tool                                            Vite
+         Runtime/Package Manager                              Node.js with npm
+                 Database                                  PostgreSQL (Supabase)
+             Backend Services                               Node.js and Express.js
+              Database ORM                               Prisma ORM (if configured)
+                 Browser                      Google Chrome, Microsoft Edge, or Mozilla Firefox
+               Connectivity                               Stable internet connection
+              Input Hardware                                 Keyboard and mouse
+            Optional Peripheral                      Barcode scanner and receipt printer
+
+
+
+
+ Department of S&R CS, DR. MSBCU            12                                       2026-27
+    RetailSync
+
+
+
+                                        CHAPTER 4
+                                    SYSTEM DESIGN
+4.1 System Design
+
+System design is the process of defining the architecture, components, modules, data flow, and
+interactions required to develop a software application. It acts as a blueprint for implementation
+by describing how the various parts of the system work together.
+
+RetailSync follows a web-based client-server architecture. The frontend provides the user
+interface, backend services handle authentication and retail operations, a PostgreSQL database
+stores application data, and supporting services facilitate database connectivity and other
+application functions.
+
+The system is divided into the following major components:
+
+      1. User Interface: Provides dashboards and features for administrators and retail staff to
+         access and manage different retail operations.
+      2. Authentication and Authorization: Supports user authentication and controlled access
+         to system features based on assigned permissions.
+      3. Product Management: Supports adding, updating, viewing, searching, and managing
+         product information, including names, categories, prices, and quantities.
+      4. POS Billing: Handles product selection, quantity entry, price calculations, discounts,
+         taxes, bill generation, and sales transactions.
+      5. Inventory Management: Maintains product stock records, updates quantities after
+         successful sales, and helps identify products that require restocking.
+      6. Sales and Transaction Management: Stores completed sales details, maintains
+         transaction history, and provides access to previous billing information.
+      7. Database Management: Stores user profiles, product details, categories, inventory
+         records, customer information, billing details, and sales transactions.
+      8. Reporting and Analytics: Provides sales summaries, inventory information, transaction
+         reports, and other useful business records.
+
+4.1.1 Objectives of System Design
+
+The principal objectives of the design are:
+
+•     To provide a centralized web-based retail management platform.
+•     To organize administrator and retail staff responsibilities through controlled access.
+
+    Department of S&R CS, DR. MSBCU              13                                            2026-27
+    RetailSync
+
+
+•     To support secure authentication and role-based authorization.
+•     To simplify product management and maintain accurate product records.
+•     To provide an efficient Point of Sale (POS) billing system.
+•     To automate billing calculations, including product totals, discounts, and taxes.
+•     To maintain updated inventory records and support automatic stock adjustments after sales.
+•     To maintain sales transactions and provide access to previous billing records.
+•     To generate organized sales and inventory reports for better business analysis.
+•     To reduce manual effort, minimize errors, and improve the efficiency of daily retail
+      operations.
+
+4.1.2 Overall System Architecture
+
+RetailSync uses a layered architecture in which each layer has a specific responsibility. The
+frontend communicates with backend services, which handle authentication, validate requests,
+coordinate database operations, and manage retail activities.
+
+The main architectural layers are:
+
+•     Presentation Layer: React, JavaScript, HTML, and CSS components display dashboards,
+      product management pages, billing screens, inventory details, and administration pages.
+•     Application and Service Layer: Node.js and Express.js handle retail workflows,
+      authentication, product operations, billing calculations, sales transactions, and inventory
+      updates.
+•     Data Layer: PostgreSQL, provided through Supabase, stores user information, product
+      details, categories, inventory records, customer information, billing details, and sales
+      transactions. Database access controls help restrict access to authorized users.
+•     Database Connectivity Layer: Prisma ORM (if configured) provides structured
+      communication between backend services and the PostgreSQL database.
+•     Reporting Layer: Presents sales summaries, inventory information, transaction history, and
+      exportable business reports.
+
+
+
+
+    Department of S&R CS, DR. MSBCU            14                                        2026-27
+  RetailSync
+
+
+
+
+4.1.3 Module Design
+
+The RetailSync application is organized into separate modules to simplify development, testing,
+and maintenance. Each module is responsible for a specific area of retail operations, while
+working together to provide an integrated retail management system.
+
+1. Administrator and Retail Staff Module
+
+The Administrator and Retail Staff Module provides authorized users with access to the system
+according to their assigned roles. Users can log in, access their dashboards, and perform the retail
+operations permitted by their access level.
+
+Its major functions include:
+
+
+ Department of S&R CS, DR. MSBCU              15                                          2026-27
+  RetailSync
+
+
+      User login and authentication.
+      Accessing the respective user dashboard.
+      Managing authorized user activities.
+      Viewing product and inventory information.
+      Accessing billing and sales functions according to assigned permissions.
+      Retrieving relevant retail information.
+      Maintaining controlled access to system features.
+
+2. Product Management Module
+
+The Product Management Module allows authorized users to maintain product information in a
+centralized system. It helps organize product details and keep the product records updated.
+
+Its major functions include:
+
+      Adding new products.
+      Editing existing product details.
+      Viewing product information.
+      Managing product names and descriptions.
+      Maintaining product categories.
+      Updating product prices.
+      Searching and retrieving product records.
+      Managing product availability information.
+
+3. POS Billing Module
+
+The POS Billing Module supports the billing process by allowing retail staff to select products,
+prepare customer bills, and complete sales transactions.
+
+Its major functions include:
+
+      Creating new customer bills.
+      Selecting products for a transaction.
+      Retrieving product prices.
+      Entering product quantities.
+      Calculating item totals and bill amounts.
+      Applying the configured billing calculations.
+      Generating the final bill.
+      Recording completed billing transactions.
+      Supporting barcode-based product entry where a scanner is configured.
+
+
+
+ Department of S&R CS, DR. MSBCU              16                                         2026-27
+  RetailSync
+
+
+4. Inventory Management Module
+
+The Inventory Management Module maintains product stock information and helps users
+monitor the availability of products. It works with the billing and sales modules to keep
+inventory records updated after transactions.
+
+Its major functions include:
+
+      Maintaining product stock records.
+      Viewing available stock quantities.
+      Updating inventory information.
+      Automatically adjusting stock after completed sales.
+      Monitoring low-stock products.
+      Identifying products with insufficient stock.
+      Maintaining updated inventory records.
+      Supporting better stock control.
+
+5. Sales and Transaction Management Module
+
+The Sales and Transaction Management Module maintains records of completed sales and billing
+activities. It allows authorized users to retrieve transaction details and review previous sales
+information.
+
+Its major functions include:
+
+      Recording completed sales transactions.
+      Maintaining billing and transaction records.
+      Viewing previous sales details.
+      Retrieving transaction information.
+      Tracking product sales.
+      Maintaining customer information associated with transactions, where applicable.
+      Supporting the review of sales history.
+      Providing transaction information for report generation.
+
+6. Database Module
+
+The Database Module stores and organizes the information required by RetailSync.
+PostgreSQL, provided through Supabase, is used for persistent data storage.
+
+The database maintains information related to user accounts, roles, product details, product
+categories, inventory records, customer information, billing details, and sales transactions. The
+
+
+ Department of S&R CS, DR. MSBCU              17                                          2026-27
+  RetailSync
+
+
+backend communicates with the database to retrieve, insert, and update information as required
+by the application. Prisma ORM is used for database communication if configured.
+
+7. Reports and Analytics Module
+
+The Reports and Analytics Module presents retail information in a structured format to help
+authorized users review business operations. It provides access to relevant sales and inventory
+information maintained by the system.
+
+Its major functions include:
+
+      Displaying sales summaries.
+      Viewing sales and transaction records.
+      Presenting product-wise sales information where supported.
+      Reviewing current inventory information.
+      Identifying low-stock products.
+      Retrieving historical retail records.
+      Generating reports based on available system data.
+      Supporting better operational decisions through organized information.
+
+8. Customer Management Module
+
+The Customer Management Module maintains customer information associated with retail
+transactions. It helps authorized users store, view, and retrieve customer details when required.
+
+Its major functions include:
+
+      Adding new customer details.
+      Updating existing customer information.
+      Viewing customer records.
+      Searching and retrieving customer details.
+      Associating customer information with billing transactions, where applicable.
+      Maintaining organized customer records.
+
+
+
+4.2 Data Flow Diagram
+
+A Data Flow Diagram (DFD) represents how data enters a system, moves between processes, is
+stored, and produces output. It helps explain the logical operation of RetailSync by illustrating
+
+
+ Department of S&R CS, DR. MSBCU              18                                          2026-27
+  RetailSync
+
+
+the interaction between users, system processes, and the database without focusing on internal
+programming details.
+
+4.2.1 Level 0 Data Flow Diagram — Context Diagram
+
+The Level 0 Context Diagram represents RetailSync as a single system and shows its interaction
+with the Administrator and Retail Staff. Users provide login credentials and requests related to
+product management, billing, inventory, and reports. RetailSync processes these requests,
+interacts with the Supabase PostgreSQL database to store and retrieve information, and provides
+the required outputs. An optional barcode scanner can be used to enter product information.
+
+
+
+
+                             Figure 4.2.1: Level 0 Data Flow Diagram
+
+
+
+
+4.2.2 Level 1 Data Flow Diagram
+
+
+
+
+ Department of S&R CS, DR. MSBCU             19                                         2026-27
+  RetailSync
+
+
+The Level 1 DFD breaks the main RetailSync system into its primary processes, including
+authentication and authorization, product management, POS billing, inventory management,
+sales and transaction management, and reporting. These processes interact with the PostgreSQL
+database through Supabase to store and retrieve the required information. An optional barcode
+scanner can provide product details during billing and inventory operations.
+
+
+
+
+                            Figure 4.2.2: Level 1 Data Flow Diagram
+
+
+
+
+ Department of S&R CS, DR. MSBCU            20                                       2026-27
+     RetailSync
+
+
+
+4.2.3 Data Flow of an Examination Attempt
+
+The typical sales transaction workflow in RetailSync follows these steps:
+
+1.  The Administrator or Retail Staff logs into the RetailSync application.
+2.  The system verifies the user's authentication status and access permissions.
+3.  The user accesses the POS billing section.
+4.  The user selects the required products or scans their barcodes.
+5.  The system retrieves the product details, including price and availability.
+6.  The user enters the required quantities and customer details, where applicable.
+7.  The system automatically calculates the item totals and final bill amount.
+8.  The user completes the billing process and confirms the transaction.
+9.  The system records the sales transaction and automatically updates the corresponding
+    inventory quantities.
+10. The generated bill and transaction details are stored and made available for future reference
+    and report generation.
+
+4.3 Use Case Diagram
+
+
+
+
+                            Figure 4.3: Use Case Diagram of RetailSync
+
+
+
+ Department of S&R CS, DR. MSBCU              21                                         2026-27
+  RetailSync
+
+
+
+4.4 Database Design
+
+Database design defines how application information is organized, related, stored, and retrieved.
+RetailSync uses PostgreSQL through Supabase to maintain the records required for user
+management, product management, inventory tracking, customer information, billing, sales
+transactions, and reporting.
+
+4.4.1 Major Database Tables
+
+The RetailSync database consists of several tables, each designed to store specific application
+information. The profiles and user_roles tables maintain user details and access permissions. The
+products and categories tables store product information, while the inventory table maintains
+stock details. The customers table stores customer records. The sales and sale_items tables
+maintain billing and transaction information. The notifications table stores relevant system
+notifications. These tables work together to ensure organized data storage and easy retrieval.
+
+               Table Name                                           Purpose
+                 profiles                               Stores user profile information.
+                user_roles                  Maintains application user roles and access assignments.
+                                                Stores product details, descriptions, and pricing
+                 products
+                                                                  information.
+                categories                            Stores product category information.
+                                              Maintains product stock quantities and availability
+                inventory
+                                                                     details.
+                customers                                 Stores customer information.
+                  sales                     Records completed sales transactions and billing details.
+                                             Stores individual product details associated with each
+                sale_items
+                                                                sales transaction.
+                                              Stores system notifications and related information,
+               notifications
+                                                              where implemented.
+4.4.2 Entity Relationship Diagram
+
+The System Architecture Diagram illustrates the overall structure of the RetailSync application
+and the interaction between its different layers.
+
+
+
+
+ Department of S&R CS, DR. MSBCU              22                                        2026-27
+  RetailSync
+
+
+
+
+                             Figure 4.4.2: Entity Relationship Diagram
+
+RetailSync follows a layered architecture consisting of the Presentation Layer, Application and
+Service Layer, Database Connectivity Layer, and Data Layer. The presentation layer provides
+the user interface, while the application layer handles authentication, billing, product
+management, inventory, and sales operations. The database connectivity layer manages
+communication with the database, and the data layer stores application records using
+PostgreSQL through Supabase. These layers work together to ensure efficient data processing,
+organized storage, and smooth system operation.
+
+4.4.3 Database Operations
+
+The application uses database operations to manage its main workflows.
+
+User management: User profile and role information is maintained to identify users and
+determine their permitted operations.
+
+Product management: Product details, categories, prices, and stock information are stored to
+support product creation, updating, and retrieval.
+
+
+
+ Department of S&R CS, DR. MSBCU              23                                        2026-27
+  RetailSync
+
+
+POS billing: Product details and pricing information are retrieved during billing. The system
+calculates bill totals and stores completed sales transactions.
+
+Inventory management: Stock records are maintained and updated when sales are completed,
+helping keep inventory information accurate.
+
+Sales and transaction management: Billing details, purchased items, quantities, and
+transaction records are stored for future reference and tracking.
+
+Customer management: Customer information is maintained to support customer record
+management and association with sales transactions, where applicable.
+
+Reporting: Stored sales, product, and inventory information is used to generate relevant
+summaries and reports.
+
+4.4.4 Database Security
+
+Database security is an important aspect of the RetailSync system because the application stores
+and processes essential retail information, including user profiles, product details, inventory
+records, customer information, billing details, and sales transactions. Protecting this information
+helps maintain data confidentiality, accuracy, and reliability while preventing unauthorized
+access, modification, or misuse of records.
+
+The database security design follows the following principles:
+
+      Role-Based Access Control: Access permissions are assigned according to user roles,
+       ensuring that administrators and retail staff can access only the functions permitted to
+       them.
+      User Authentication: The system verifies user credentials during login to ensure that
+       only authorized users can access the application.
+      Restricted Data Access: Sensitive application records are protected so that users cannot
+       view or modify information beyond their assigned permissions.
+      Server-Side Validation: Important operations, such as billing, product updates, and
+       inventory changes, are validated on the server to prevent unauthorized or invalid data
+       modifications.
+      Data Integrity: Database constraints and validation mechanisms help maintain accurate
+       and consistent records of products, customers, inventory, and sales transactions.
+      Secure Database Connectivity: Communication between the application and the
+       PostgreSQL database through Supabase is managed using appropriate connection settings
+       and access permissions.
+
+
+ Department of S&R CS, DR. MSBCU               24                                         2026-27
+  RetailSync
+
+
+      Separation of User Permissions: Administrator and retail staff responsibilities are
+       separated to prevent users from performing operations outside their authorized roles.
+      Protection of Transaction Records: Sales and billing information is maintained with
+       controlled access to support accurate record management and reliable reporting.
+      Input Validation: User-provided information is validated before being processed or
+       stored in the database, helping reduce invalid entries and potential security risks.
+
+The application should be thoroughly tested to verify that security policies work correctly for
+both authorized and unauthorized users. Testing should include login verification, role-based
+permissions, restricted data access, and validation of important database operations. These
+security measures help protect RetailSync data, improve database reliability, and ensure the
+secure functioning of the overall retail management platform.
+
+4.5 User Interface Design.
+
+The user interface provides access to the different features of the RetailSync system through web
+pages, dashboards, and interactive components. It is designed to offer a simple, organized, and
+user-friendly experience for administrators and retail staff. The interface layout and available
+options depend on the user's role and access permissions.
+
+4.5.1 Login and Registration Interface
+
+The login and registration interface allows authorized users to access the RetailSync application
+securely. It provides a simple and user-friendly authentication process through which
+administrators and retail staff can log in using their registered credentials. New user registration
+is controlled according to the application's access permissions to ensure that only authorized
+accounts are created.
+
+Registration access is managed according to user roles and permissions. Administrator accounts
+should be created or assigned through an authorized process, and public registration should not
+allow users to assign themselves administrator privileges. Retail staff accounts may be created by
+an administrator or through a registration process if enabled and approved by the system. Each
+registered user is assigned an appropriate role that determines the modules and operations they
+are permitted to access.
+
+After successful authentication, users are directed to the appropriate dashboard based on their
+assigned roles and permissions. Administrators can access authorized administrative functions,
+while retail staff can access the features required for daily retail operations. This role-based
+navigation helps prevent unauthorized access, protects administrative functions, and ensures a
+secure and organized user experience.
+
+
+ Department of S&R CS, DR. MSBCU               25                                           2026-27
+  RetailSync
+
+
+
+
+4.5.2 Retail Staff Dashboard
+
+The Retail Staff Dashboard provides an overview of daily retail activities. It allows staff
+members to access product information, process customer bills, manage customer records, check
+inventory details, and view sales transactions according to their assigned permissions.
+
+The dashboard is designed to simplify daily retail operations by providing easy navigation
+between different application modules. It helps staff access frequently used functions and
+complete billing and sales-related activities efficiently.
+
+4.5.3 POS Billing Interface
+
+The POS Billing Interface provides the main workspace for processing customer purchases and
+generating bills. It allows retail staff to select products, enter quantities, calculate bill amounts,
+and record completed sales transactions.
+
+Its main interface elements include:
+
+       Product search and selection.
+       Barcode scanning support, where configured.
+
+
+ Department of S&R CS, DR. MSBCU                26                                            2026-27
+  RetailSync
+
+
+      Product details and price display.
+      Quantity entry and modification.
+      Shopping cart or selected-products list.
+      Automatic subtotal and total calculation.
+      Applicable discount and tax calculation, where configured.
+      Customer selection or information entry, where applicable.
+      Bill generation and transaction confirmation.
+      Relevant status and validation messages.
+
+The POS billing interface is designed to simplify the checkout process, reduce manual
+calculations, and maintain accurate sales records. After a successful transaction, the
+corresponding sales information is stored and inventory quantities are updated according to the
+implemented workflow.
+
+4.5.4 Administrator Dashboard
+
+The Administrator Dashboard provides centralized controls for managing the RetailSync
+application. It allows administrators to oversee important retail operations, manage authorized
+users, maintain product information, monitor inventory, review sales transactions, and access
+reports.
+
+Administrative functions are available only to users with the required permissions. This helps
+maintain proper access control and prevents unauthorized users from performing restricted
+operations.
+
+4.5.5 Reports and Analytics Interface
+
+The Reports and Analytics Interface provides access to summarized information about retail
+activities. It helps administrators and authorized staff review sales performance, product-related
+information, inventory status, and transaction history.
+
+4.6 Process Flow Design
+
+Process flow design describes the sequence of operations performed to complete specific tasks
+within an application. RetailSync contains several important process flows, including user
+authentication, product management, POS billing, inventory updates, sales transaction
+processing, and report generation.
+
+
+
+
+ Department of S&R CS, DR. MSBCU              27                                          2026-27
+  RetailSync
+
+
+
+4.6.1 POS Billing Process Flowchart
+
+The POS billing process begins when retail staff successfully log in to the application and access
+the billing interface. The staff member selects products or scans their barcodes, enters the
+required quantities, and reviews the selected items.
+
+The system retrieves the relevant product details, checks availability, and calculates the bill
+amount based on the configured pricing rules. After the transaction is confirmed, the system
+stores the sales details and updates the corresponding inventory records. The generated bill is
+then made available for reference.
+
+
+
+
+ Department of S&R CS, DR. MSBCU              28                                          2026-27
+  RetailSync
+
+
+
+4.6.2 Inventory Update Process Flowchart
+
+The inventory update workflow manages stock information throughout the retail process. When
+a product is added, modified, or sold, the system processes the corresponding inventory
+operation.
+
+During a successful sales transaction, the system updates the available stock according to the
+quantity of products sold. The updated inventory information is stored in the database and can be
+accessed through the inventory management interface.
+
+
+
+
+4.7 Security and Data Integrity Design
+
+Security and data integrity are essential aspects of RetailSync. The system handles important
+retail information, including user accounts, product records, customer details, inventory
+information, billing data, and sales transactions. Appropriate security measures help protect this
+information from unauthorized access and maintain the accuracy and reliability of stored records.
+
+
+
+ Department of S&R CS, DR. MSBCU              29                                        2026-27
+  RetailSync
+
+
+
+4.7.1 Authentication and Authorization
+
+Authentication establishes the identity of a user, while authorization determines which operations
+that user is permitted to perform.
+
+RetailSync supports separate administrator and retail staff roles. Role-based access checks help
+prevent retail staff from accessing restricted administrative functions and ensure that users can
+perform only the operations permitted by their assigned roles.
+
+This approach improves application security and helps maintain a clear separation of
+responsibilities between different users.
+
+4.7.2 Retail Data Protection
+
+Retail data includes product information, customer records, inventory details, billing
+information, and sales transactions. Access to these records should be controlled according to the
+user's role and assigned permissions.
+
+4.7.3 Sales and Transaction Record Management
+
+The application maintains records of completed sales transactions to support billing operations,
+transaction history, and reporting.
+
+Important transaction details, including purchased products, quantities, and applicable amounts,
+are stored in the database. Proper validation and controlled database operations help maintain
+accurate sales records and reduce inconsistencies.
+
+These records also support future reference and the generation of relevant sales summaries.
+
+4.7.4 Inventory Accuracy and Validation
+
+Inventory accuracy is important for maintaining reliable stock information. RetailSync updates
+inventory quantities according to successful sales transactions and other authorized stock
+operations.
+
+The application validates relevant product and quantity information before processing inventory
+changes. Where supported, low-stock indicators help users identify products that may require
+replenishment.
+
+
+
+ Department of S&R CS, DR. MSBCU              30                                          2026-27
+  RetailSync
+
+
+These mechanisms help reduce stock-related errors and maintain consistency between sales
+transactions and inventory records.
+
+4.7.5 Customer Information Protection
+
+Customer information requires appropriate protection because it may contain personal and
+contact details. Access to customer records should be restricted to authorized users who require
+the information for retail operations.
+
+The system uses controlled access and appropriate validation when creating, viewing, or
+updating customer records. These measures help protect customer information and support
+responsible data management.
+
+4.8 Summary
+
+This chapter presented the system design of RetailSync, including the overall architecture, major
+application modules, data flow diagrams, use case diagram, database design, user interface
+design, process flowcharts, and security considerations.
+
+The design combines a web-based retail interface, application services, PostgreSQL database
+storage through Supabase, and role-based access controls. The modular approach provides a
+structured foundation for implementing product management, POS billing, inventory tracking,
+customer management, sales transaction processing, and reporting in an integrated application.
+
+Overall, the system design provides a clear technical foundation for the development and
+implementation of RetailSync. The different layers, modules, workflows, and security measures
+work together to support organized retail operations, accurate record management, and an
+efficient user experience. The diagrams and workflows in this chapter represent the logical
+structure and major operations of RetailSync and should remain consistent with the implemented
+application.
+
+
+
+
+ Department of S&R CS, DR. MSBCU              31                                        2026-27
+  RetailSync
+
+
+
+                                     CHAPTER 5
+                  IMPLEMENTATION AND CODING
+5.1 Introduction
+
+The implementation of RetailSync converts the system design into a functional web-based smart
+retail and point of sale application. The application supports two main user roles: administrator
+and retail staff, with access to different features based on their assigned permissions.
+
+The implementation includes user authentication, product management, category management,
+POS billing, inventory tracking, customer management, sales and transaction processing,
+database operations, and report generation. These features work together to simplify retail
+activities, maintain organized records, and improve the efficiency of daily business operations.
+
+The frontend is developed using React, JavaScript, HTML, and CSS, with Vite serving as the
+development and build tool. Node.js and Express.js are used for backend services, while
+Supabase provides PostgreSQL database hosting and connectivity. Prisma ORM is used for
+database operations where configured. Together, these technologies provide the foundation for a
+structured, responsive, and reliable retail application.
+
+5.2 Technologies Used in Implementation
+
+                 Technology                                Actual Use in the Project
+                                               Building reusable user-interface components and
+                    React
+                                                          interactive application pages.
+                                               Implementing application logic, user interactions,
+                  JavaScript
+                                                      form validation, and data processing.
+                                               Structuring web pages, forms, tables, buttons, and
+                   HTML
+                                                            other interface elements.
+                                                 Styling the application, maintaining consistent
+                     CSS
+                                                    layouts, and creating responsive designs.
+                                                Providing the frontend development server and
+                     Vite
+                                                                   build tooling.
+                                                  Running backend JavaScript operations and
+                   Node.js
+                                                            server-side functionality.
+
+
+
+ Department of S&R CS, DR. MSBCU              32                                         2026-27
+    RetailSync
+
+
+
+                                                     Developing backend APIs and handling
+                   Express.js
+                                                              application requests.
+                                                   Providing PostgreSQL database hosting and
+                   Supabase
+                                                                   connectivity.
+                                                  Storing and managing user profiles, products,
+                  PostgreSQL                          inventory, customer records, and sales
+                                                                   transactions.
+                                                 Managing database queries and communication
+          Prisma ORM (if configured)
+                                                 between the backend and PostgreSQL database.
+
+5.3 Application Start-up and Configuration
+
+The RetailSync project's package.json file contains the configuration and scripts required to
+manage the application during development. It defines the project dependencies and provides
+commands to install required packages, start the development server, build the application, and
+preview the production version. These scripts simplify the development process and help
+maintain a consistent environment.
+
+Source File: package.json
+
+The main scripts used in the project include:
+
+{
+    "scripts": {
+      "dev": "vite",
+      "build": "vite build",
+      "preview": "vite preview"
+    }
+}
+
+Description of the Scripts:
+
+        dev: Starts the Vite development server and allows developers to run and test the
+         application locally.
+        build: Compiles and optimizes the application files to prepare the project for production
+         deployment.
+        preview: Runs a local preview of the production build to verify the application before
+         deployment.
+
+The development environment is configured using the following commands:
+
+
+ Department of S&R CS, DR. MSBCU                33                                        2026-27
+  RetailSync
+
+
+Step 1: Install Dependencies
+
+>npm install
+
+This command installs the required packages and dependencies specified in the project's
+package.json file. These packages provide the libraries and tools needed for frontend
+development, backend communication, and application functionality.
+
+Step 2: Start the Development Server
+
+>npm run dev
+
+This command starts the Vite development server and makes the RetailSync application
+available for local development and testing. Developers can access the application through a web
+browser and check the functionality of different modules.
+
+Step 3: Access the Application
+
+After the development server starts successfully, Vite displays the local development address in
+the terminal. The application can typically be accessed through:
+
+>http://localhost:5173
+
+The port may vary depending on the project's Vite configuration. The development server also
+provides automatic updates when supported source files are modified, making it easier to test
+changes during implementation.
+
+Step 4: Build the Application
+
+>npm run build
+
+This command generates an optimized production version of the application. It prepares the
+frontend files for deployment by processing the source code and creating the required output
+files.
+
+Step 5: Preview the Production Build
+
+>npm run preview
+
+This command starts a local preview server for the generated production build. It allows
+developers to check the application in a production-like environment before making it available
+to users.
+
+ Department of S&R CS, DR. MSBCU             34                                           2026-27
+  RetailSync
+
+
+Overall, the scripts defined in package.json provide an organized workflow for application
+development, testing, building, and deployment. They simplify project execution and help
+developers manage the RetailSync application efficiently throughout the development process.
+
+5.4 Authentication and User Role Management
+
+Authentication in RetailSync is responsible for verifying user identities and controlling access to
+the application. It ensures that only authorized users can access the system and perform
+operations according to their assigned roles. The system supports two primary user roles:
+Administrator and Retail Staff.
+
+The authentication process manages user login details, active sessions, user profiles, assigned
+roles, and authentication status. When a user enters their login credentials, the system verifies the
+information and provides access if the authentication is successful. The application then
+identifies the user's assigned role and displays the appropriate dashboard and features.
+
+Role-based access control is used to separate administrative functions from regular retail
+operations. Administrators are provided with access to authorized management features,
+including user administration, product management, inventory supervision, and reports. Retail
+Staff are provided with access to operational features such as product viewing, POS billing,
+customer management, and sales transactions, based on their permissions.
+
+The system also manages authentication loading states and user session information to maintain
+a consistent experience during login, navigation, and logout. This approach helps prevent
+unauthorized access, protects important retail data, and ensures that users can perform only the
+operations permitted by their assigned roles.
+
+Overall, authentication and user role management provide a secure access mechanism for
+RetailSync. They help maintain separate responsibilities for administrators and retail staff while
+supporting the reliable operation of the application's different modules.
+
+5.4.1 Defining User Roles
+
+RetailSync defines two application roles to manage user access and responsibilities within the
+system. These roles are Administrator and Retail Staff. Each role is assigned specific
+permissions to ensure that users can access the features and perform operations relevant to their
+responsibilities.
+
+Source file: src/hooks/useAuth.tsx
+
+
+
+ Department of S&R CS, DR. MSBCU               35                                          2026-27
+  RetailSync
+
+
+export type AppRole = "admin" | "staff";
+
+export type Profile = {
+   id: string;
+   full_name: string;
+   email: string;
+   phone: string | null;
+   avatar_url: string | null;
+};
+
+The AppRole type defines the two supported user roles in RetailSync. The Profile type
+represents the basic information associated with each registered user, including their unique ID,
+full name, email address, phone number, and profile image URL, where available.
+
+The Administrator role provides access to authorized system management functions, such as
+managing products, inventory, users, and reports. The Retail Staff role provides access to daily
+retail operations, including product viewing, POS billing, customer management, and sales
+transactions, according to assigned permissions.
+
+This role-based structure helps maintain proper separation of responsibilities, restrict
+unauthorized access, and ensure that users interact only with the application features permitted
+by their assigned roles.
+
+5.4.2 User Login
+
+RetailSync uses Supabase Authentication to verify registered users through their email address
+and password. The login functionality allows administrators and retail staff to securely access the
+application using their registered credentials.
+
+Source file: src/hooks/useAuth.tsx
+
+const signIn: AuthContextValue["signIn"] = useCallback(
+   async (email, password) => {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      return { error: error?.message ?? null };
+   },
+   [],
+);
+
+The signIn function handles the user login process by accepting an email address and password
+as input. These credentials are passed to the Supabase authentication service for verification. If
+
+ Department of S&R CS, DR. MSBCU               36                                          2026-27
+  RetailSync
+
+
+authentication fails, the function returns the corresponding error message. If the credentials are
+valid, the user can proceed to access the application.
+
+After successful authentication, RetailSync identifies the user's assigned role and provides access
+to the appropriate dashboard and authorized features. This process helps maintain secure access
+and separates administrator functions from retail staff operations.
+
+5.4.3 Loading the User Profile and Role
+
+After successful authentication, RetailSync retrieves the user's profile and assigned role
+information from the Supabase database. This process helps the application identify the logged-
+in user and determine which features and operations they are authorized to access.
+
+Source file: src/hooks/useAuth.tsx
+
+const [{ data: profileRow }, { data: roleRows }] = await Promise.all([
+  supabase
+    .from("profiles")
+    .select("id, full_name, email, phone, avatar_url")
+    .eq("id", userId)
+    .maybeSingle(),
+
+  supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId),
+]);
+
+setProfile((profileRow as Profile | null) ?? null);
+
+const roles = (roleRows ?? []).map((r) => r.role as AppRole);
+
+setRole(
+   roles.includes("admin")
+     ? "admin"
+     : roles.includes("staff")
+       ? "staff"
+       : null,
+);
+
+The application retrieves the profile details and role information simultaneously using
+Promise.all(). The profiles table provides information such as the user's ID, full name, email
+address, phone number, and profile image. The user_roles table stores the role assigned to the
+authenticated user.
+
+
+ Department of S&R CS, DR. MSBCU               37                                          2026-27
+  RetailSync
+
+
+The retrieved profile information is stored using setProfile(), while the assigned role is
+identified using setRole(). If the user has an Administrator role, administrator access is
+assigned. Otherwise, the application checks for the Retail Staff role. If neither role is available,
+the role value is set to null.
+
+This process ensures that RetailSync identifies users correctly and provides role-based access to
+the appropriate dashboards and application functionalities.
+
+5.5 Product and Inventory Management
+
+The product and inventory management functions in RetailSync are responsible for maintaining
+product information and monitoring available stock. These operations include retrieving product
+records, adding new products, updating existing product details, managing product categories,
+and maintaining inventory quantities.
+
+The product management functionality allows administrators and authorized retail staff to access
+product information according to their assigned permissions. Inventory management helps
+maintain accurate stock records and supports automatic stock adjustments following successful
+sales transactions.
+
+5.5.1 Defining Product Data
+
+Product information is maintained in the database to organize product details and support retail
+operations.
+
+Source file: src/services/productService.ts
+
+export type ProductInput = {
+   name: string;
+   description: string;
+   category_id: string | null;
+   price: number;
+   stock_quantity: number;
+   barcode: string | null;
+};
+
+The ProductInput type defines the information required to create or update a product. It includes
+the product name, description, category, selling price, available stock quantity, and barcode
+where applicable.
+
+
+
+
+ Department of S&R CS, DR. MSBCU                38                                           2026-27
+    RetailSync
+
+
+
+5.5.2 Retrieving Product Records
+
+RetailSync retrieves product information from the database to display available products within
+the application.
+
+Source file: src/services/productService.ts
+
+export async function listProducts() {
+  const { data, error } = await supabase
+    .from("products")
+    .select("*")
+    .order("name", { ascending: true });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data ?? [];
+}
+
+The listProducts function retrieves product records from the PostgreSQL database through
+Supabase. The records are arranged alphabetically by product name and returned to the
+application for display. If an error occurs during retrieval, the function returns an error message.
+
+5.5.3 Creating a Product
+
+The product creation functionality allows authorized users to add new products to the RetailSync
+database.
+
+Source file: src/services/productService.ts
+
+export async function createProduct(
+  input: ProductInput
+) {
+  const { data, error } = await supabase
+    .from("products")
+    .insert(input)
+    .select("*")
+    .single();
+
+    if (error) {
+      throw new Error(error.message);
+    }
+}
+
+
+ Department of S&R CS, DR. MSBCU               39                                          2026-27
+  RetailSync
+
+
+The createProduct function accepts product information and inserts it into the products table.
+After successful insertion, the newly created product record is returned to the application. This
+functionality helps maintain an organized product catalogue.
+
+5.6 POS Billing and Sales Transaction Processing
+
+The POS billing and sales transaction functions are responsible for processing customer
+purchases and maintaining transaction records. This functionality allows retail staff to select
+products, enter quantities, review billing details, calculate the total amount, and complete sales
+transactions.
+
+During billing, the system retrieves product information and checks the available stock quantity.
+After a successful transaction, the sales information is stored in the database and the
+corresponding inventory quantities are updated. This process helps reduce manual calculations
+and maintain consistent sales records.
+
+5.6.1 Creating a Sales Transaction
+
+The sales transaction functionality records completed purchases and stores the associated
+transaction information.
+
+Source file: src/services/salesService.ts
+
+export type SaleInput = {
+   customer_id: string | null;
+   total_amount: number;
+   items: {
+     product_id: string;
+     quantity: number;
+     unit_price: number;
+   }[];
+};
+
+The SaleInput type defines the information required for a sales transaction. It includes the
+customer reference where applicable, total transaction amount, and the list of purchased products
+with their quantities and unit prices.
+
+5.6.2 Saving a Sales Transaction
+
+RetailSync stores completed sales transactions in the database for future reference and reporting.
+
+
+
+ Department of S&R CS, DR. MSBCU               40                                          2026-27
+    RetailSync
+
+
+Source file: src/services/salesService.ts
+
+export async function createSale(
+  input: SaleInput
+) {
+  const { data, error } = await supabase
+    .from("sales")
+    .insert({
+       customer_id: input.customer_id,
+       total_amount: input.total_amount,
+    })
+    .select("*")
+    .single();
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data;
+}
+
+The createSale function inserts the transaction details into the sales table. It records the
+customer reference, where applicable, and the total amount of the purchase. Error handling
+ensures that unsuccessful database operations are reported to the application.
+
+5.6.3 Updating Inventory After a Sale
+
+Inventory quantities must remain consistent with completed sales transactions. RetailSync
+supports stock adjustments following successful billing operations.
+
+Source file: src/services/inventoryService.ts
+
+export async function updateStock(
+  productId: string,
+  quantity: number
+) {
+  const { data, error } = await supabase
+    .from("inventory")
+    .update({
+       stock_quantity: quantity,
+    })
+    .eq("product_id", productId)
+    .select("*")
+    .single();
+
+    if (error) {
+
+
+ Department of S&R CS, DR. MSBCU              41                                         2026-27
+    RetailSync
+
+
+        throw new Error(error.message);
+    }
+
+    return data;
+}
+
+The updateStock function updates the available stock quantity for a particular product. The
+product ID identifies the corresponding inventory record, while the new quantity represents the
+updated stock value.
+
+This operation supports accurate inventory tracking and helps ensure that stock information
+reflects completed retail transactions. Stock deductions should be performed only after
+successful transaction processing.
+
+5.7 Reports and Analytics
+
+The reports and analytics functionality in RetailSync provides summarized information about
+sales transactions, product performance, and inventory status. It helps administrators monitor
+retail activities and understand important business information through organized records and
+reports.
+
+The reporting functionality uses information stored in the database to provide an overview of
+completed transactions and product-related activities. Depending on the implemented features,
+reports may include total sales, transaction history, product-wise sales information, and inventory
+status.
+
+5.7.1 Retrieving Sales Records
+
+RetailSync retrieves sales information from the database to display transaction history and
+support sales reporting.
+
+Source file: src/services/reportService.ts
+
+export async function listSales() {
+  const { data, error } = await supabase
+    .from("sales")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+
+
+ Department of S&R CS, DR. MSBCU              42                                         2026-27
+    RetailSync
+
+
+    return data ?? [];
+}
+
+The listSales function retrieves sales transaction records from the database and arranges them
+according to their creation date, with the latest transactions displayed first. The retrieved
+information can be used to display sales history and support reporting activities.
+
+5.7.2 Generating Sales Summaries
+
+The sales summary functionality helps administrators understand the overall sales performance
+of the retail application.
+
+Source file: src/services/reportService.ts
+
+export async function getSalesSummary() {
+  const { data, error } = await supabase
+    .from("sales")
+    .select("total_amount");
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    const totalSales = (data ?? []).reduce(
+       (sum, sale) => sum + Number(sale.total_amount),
+       0
+    );
+
+    return {
+       total_sales: totalSales,
+       transaction_count: data?.length ?? 0,
+    };
+}
+
+The getSalesSummary function retrieves the total amounts from recorded sales transactions and
+calculates the overall sales value. It also determines the number of recorded transactions. The
+resulting information can be displayed on the administrator dashboard to provide a summarized
+view of retail performance.
+
+5.7.3 Retrieving Inventory Information
+
+RetailSync retrieves inventory information from the database to monitor available product
+quantities and maintain accurate stock records. This functionality allows administrators and
+authorized retail staff to view current stock levels and identify products that require attention.
+
+ Department of S&R CS, DR. MSBCU                43                                          2026-27
+    RetailSync
+
+
+Source file: src/services/inventoryService.ts
+
+export async function listInventory() {
+  const { data, error } = await supabase
+    .from("inventory")
+    .select("*")
+    .order("stock_quantity", {
+      ascending: true,
+    });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data ?? [];
+}
+
+The listInventory function retrieves inventory records from the database and arranges them
+according to available stock quantities. Products with lower quantities appear first, helping users
+identify items that may require replenishment.
+
+5.8 Inventory Monitoring and Stock Management
+
+Inventory monitoring in RetailSync is responsible for maintaining accurate stock information
+and tracking changes in product quantities. It works together with the POS billing functionality
+to ensure that inventory records reflect completed sales transactions.
+
+5.8.1 Managing Inventory Records
+
+RetailSync maintains inventory information for individual products. Authorized users can
+retrieve stock records and perform permitted stock adjustments.
+
+Source file: src/services/inventoryService.ts
+
+export async function getProductStock(
+  productId: string
+) {
+  const { data, error } = await supabase
+    .from("inventory")
+    .select("product_id, stock_quantity")
+    .eq("product_id", productId)
+    .maybeSingle();
+
+    if (error) {
+
+
+ Department of S&R CS, DR. MSBCU              44                                          2026-27
+    RetailSync
+
+
+        throw new Error(error.message);
+    }
+
+    return data;
+}
+
+The getProductStock function retrieves the available stock quantity associated with a particular
+product. It helps the application access updated inventory information during retail operations.
+
+5.8.2 Monitoring Low Stock Levels
+
+The system can identify products whose available quantities fall below their configured stock
+thresholds, where low-stock monitoring is implemented. This helps administrators identify
+products that may require replenishment.
+
+Source file: src/services/inventoryService.ts
+
+export async function getLowStockItems(
+  threshold: number
+) {
+  const { data, error } = await supabase
+    .from("inventory")
+    .select("*")
+    .lte("stock_quantity", threshold);
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data ?? [];
+}
+
+The getLowStockItems function retrieves inventory records where the available stock quantity is
+less than or equal to the specified threshold. The resulting information can be displayed in the
+inventory dashboard to help users monitor products with limited availability.
+
+5.8.3 Updating Inventory After a Sale
+
+When a sales transaction is completed successfully, the corresponding product stock quantities
+must be adjusted. The following example illustrates the stock deduction operation.
+
+Source file: src/services/inventoryService.ts
+
+
+
+ Department of S&R CS, DR. MSBCU             45                                         2026-27
+    RetailSync
+
+
+export async function deductStock(
+  productId: string,
+  soldQuantity: number
+) {
+  const { data, error } = await supabase
+    .from("inventory")
+    .select("stock_quantity")
+    .eq("product_id", productId)
+    .single();
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    if (data.stock_quantity < soldQuantity) {
+      throw new Error("Insufficient stock");
+    }
+
+    return updateStock(
+       productId,
+       data.stock_quantity - soldQuantity
+    );
+}
+
+The deductStock function retrieves the current stock quantity and checks whether sufficient
+stock is available. If the available quantity is sufficient, the inventory record is updated with the
+remaining quantity. This helps maintain consistency between sales transactions and inventory
+records.
+
+5.9 Reports and Data Export
+
+The reports and analytics functionality in RetailSync provides information about sales
+transactions, product records, and inventory activities. It helps administrators review business
+performance and monitor important retail operations.
+
+The system can organize database information into downloadable reports. Excel and PDF
+formats can be used to store, review, print, and share retail information, depending on the
+implemented export functionality.
+
+5.9.1 Excel Report Export
+
+Excel export functionality allows users to save report information in spreadsheet format. The
+xlsx library can be used to convert application records into an Excel worksheet.
+
+
+
+ Department of S&R CS, DR. MSBCU                46                                           2026-27
+    RetailSync
+
+
+Source file: src/lib/export.ts
+
+import * as XLSX from "xlsx";
+
+export function exportToExcel(
+  rows: Record<string, unknown>[],
+  fileName: string,
+  sheet = "Report"
+) {
+  const worksheet =
+    XLSX.utils.json_to_sheet(rows);
+
+    const workbook = XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(
+       workbook,
+       worksheet,
+       sheet
+    );
+
+    XLSX.writeFile(
+       workbook,
+       `${fileName}.xlsx`
+    );
+}
+
+The exportToExcel function converts the provided records into a worksheet and adds it to a new
+Excel workbook. The workbook is then saved using the specified filename. This functionality
+supports the export of sales records, product information, and inventory reports.
+
+5.9.2 PDF Report Export
+
+PDF export functionality provides a structured format for generating and downloading retail
+reports. The jspdf and jspdf-autotable libraries can be used to create PDF documents
+containing headings and tabular information.
+
+Source file: src/lib/export.ts
+
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
+
+export function exportToPdf(options: {
+  title: string;
+  columns: {
+    header: string;
+
+
+
+ Department of S&R CS, DR. MSBCU             47                                        2026-27
+    RetailSync
+
+
+     key: string;
+  }[];
+  rows: Record<string, unknown>[];
+  fileName: string;
+}) {
+  const {
+     title,
+     columns,
+     rows,
+     fileName,
+  } = options;
+
+    const doc = new jsPDF({
+      orientation: "landscape",
+    });
+
+    doc.setFontSize(15);
+    doc.text("RetailSync", 14, 14);
+
+    doc.setFontSize(13);
+    doc.text(title, 14, 28);
+
+    autoTable(doc, {
+      startY: 36,
+      head: [
+         columns.map((column) => column.header),
+      ],
+      body: rows.map((row) =>
+         columns.map((column) =>
+           String(row[column.key] ?? "-")
+         )
+      ),
+      styles: {
+         fontSize: 9,
+         cellPadding: 3,
+      },
+    });
+
+    doc.save(`${fileName}.pdf`);
+}
+
+The exportToPdf function generates a PDF document using the supplied report title, column
+headings, and data records. The autoTable function organizes the information into a structured
+table, while the save method downloads the generated document.
+
+PDF reports provide a convenient way to maintain and share sales summaries, inventory
+information, and other important retail records.
+
+
+ Department of S&R CS, DR. MSBCU             48                                         2026-27
+  RetailSync
+
+
+
+5.10 Database Functions and Security
+
+RetailSync uses a PostgreSQL database hosted through Supabase to store and manage
+application data, including user information, product details, inventory records, customer
+information, and sales transactions. Database configuration and security policies help maintain
+data consistency and restrict access to authorized users.
+
+Database functions and access policies can be implemented to support role-based authorization,
+inventory operations, and secure data management. The following table presents examples of
+database functions relevant to the RetailSync system.
+
+                Function                               Implementation Responsibility
+
+                                             Checks whether a user has a specified role, such as
+               has_role()                    Administrator or Retail Staff, to support role-based
+                                                               authorization.
+
+               is_staff()              Supports verification of whether a user has Retail Staff access.
+
+                                       Updates product stock quantities when inventory changes are
+         update_inventory()
+                                                               recorded.
+
+                                        Checks whether sufficient stock is available before processing
+    check_stock_availability()
+                                                                   a sale.
+
+    record_sales_transaction()            Supports storing sales transaction details in the database.
+
+
+Database security is important for protecting sensitive retail information. Role-based access
+restrictions help ensure that administrators and retail staff can access only the functions
+permitted for their roles. Input validation, secure database connectivity, and appropriate access
+policies further help protect product, customer, inventory, and transaction records.
+
+These database operations contribute to reliable data management, accurate inventory tracking,
+and secure execution of retail activities.
+
+
+
+
+ Department of S&R CS, DR. MSBCU               49                                             2026-27
+  RetailSync
+
+
+
+                                       CHAPTER 6
+                                          TESTING
+6.1 Introduction
+
+Software testing is an important phase of the Software Development Life Cycle (SDLC). It is
+performed to verify whether the developed application functions according to its requirements
+and to identify errors that may affect its reliability, security, and usability.
+
+In RetailSync – Smart Retail and Point of Sale System, testing focuses on user authentication,
+role-based access, product and category management, POS billing, inventory management,
+customer information, sales transactions, and report generation.
+
+The main objective of testing is to verify that each module operates correctly and that the
+integrated application supports the complete retail workflow, from product selection and bill
+generation to sales recording and inventory updates.
+
+Testing also helps identify problems such as invalid login attempts, unauthorized access,
+incorrect product details, insufficient stock, inaccurate bill calculations, failed transaction
+storage, and errors during report generation.
+
+Note: The test cases in this chapter are proposed test procedures and expected results based on
+the documented functionality of RetailSync. They should be marked as passed only after the
+corresponding tests have been executed against the application.
+
+6.2 Objectives of Testing
+
+The main objectives of testing RetailSync are:
+
+   1. To verify that administrators and retail staff can log in using valid authentication
+      credentials.
+   2. To ensure that administrators and retail staff have appropriate access permissions.
+   3. To verify product and category creation, editing, deletion, and retrieval.
+   4. To check that product information and inventory quantities are stored and displayed
+      correctly.
+   5. To verify POS billing, including product selection, quantity entry, and bill calculation.
+   6. To ensure that insufficient stock is handled appropriately during billing.
+   7. To verify that completed sales transactions are stored correctly in the database.
+
+
+ Department of S&R CS, DR. MSBCU                50                                           2026-27
+  RetailSync
+
+
+   8. To check that inventory quantities are updated accurately after completed sales.
+   9. To verify customer information management and retrieval.
+   10. To test the generation and display of sales reports and inventory reports.
+   11. To test PDF and Excel report-export functions where implemented.
+   12. To identify application errors and improve the reliability, security, and overall
+       performance of the system.
+   13. To verify that database access policies and application-level authorization restrict
+       unauthorized access.
+
+6.3 Types of Testing
+
+6.3.1 Unit Testing
+
+Unit testing focuses on individual functions or components independently of the complete
+application.
+
+In RetailSync, suitable unit-testing targets include authentication-related functions, product
+validation, bill calculation, inventory quantity updates, stock availability checks, and report-
+generation utilities.
+
+For example, a bill calculation function can be tested using different product prices, quantities,
+and applicable discounts or taxes to verify that the calculated total is correct.
+
+6.3.2 Integration Testing
+
+Integration testing verifies whether different modules communicate and exchange data correctly.
+
+The following integrations are important in RetailSync:
+
+      Frontend components and backend API services.
+      Authentication services and role-based access controls.
+      Product management services and the PostgreSQL database.
+      POS billing services and product information.
+      Sales transaction processing and inventory updates.
+      Customer management services and the database.
+      Reporting functions and the application data supplied to them.
+
+6.3.3 Functional Testing
+
+Functional testing checks whether the application performs the operations specified in its
+requirements.
+
+ Department of S&R CS, DR. MSBCU               51                                           2026-27
+  RetailSync
+
+
+Examples include logging in, managing products and categories, viewing inventory, selecting
+products for billing, calculating bill totals, generating bills, recording sales transactions, updating
+stock quantities, managing customer information, and viewing reports.
+
+6.3.4 Security Testing
+
+Security testing checks whether the application protects user accounts, product information,
+customer records, inventory details, and sales transactions.
+
+It also verifies that role-based permissions and configured database access policies prevent
+unauthorized users from accessing restricted information. Invalid login attempts, unauthorized
+operations, and improper data access are also considered during testing.
+
+6.3.5 Usability Testing
+
+Usability testing examines whether users can understand and operate the application easily.
+
+The main areas include dashboard navigation, product search, inventory display, POS billing
+operations, customer information entry, error messages, bill presentation, and report viewing.
+
+The interface should provide clear navigation, readable information, appropriate feedback, and a
+consistent experience for administrators and retail staff.
+
+6.3.6 Inventory and Billing Testing
+
+Inventory and billing testing verifies the accuracy of stock management and sales operations.
+
+It includes testing product selection, quantity entry, stock availability checks, bill calculations,
+transaction confirmation, sales record storage, and inventory updates after completed sales.
+
+Special attention is given to insufficient stock, invalid quantities, incorrect product selection, and
+calculation errors. This testing helps ensure that sales transactions and inventory records remain
+consistent.
+
+6.4 Test Environment
+
+The following environment describes the components required to test the RetailSync application.
+Actual device specifications, software versions, and browser versions should be recorded from
+the machine used for testing.
+
+
+
+ Department of S&R CS, DR. MSBCU                52                                           2026-27
+  RetailSync
+
+
+
+           Component                                      Test Environment
+
+          Application Type                 Web-based Smart Retail and Point of Sale System
+
+               Frontend                            React, JavaScript, HTML, and CSS
+
+       Development Tooling                                        Vite
+
+         Backend Runtime                                         Node.js
+
+        Backend Framework                                      Express.js
+
+               Database                                        PostgreSQL
+
+         Database Hosting                                       Supabase
+
+          Database ORM                             Prisma, if configured in the project
+
+                                       Compatible modern web browser such as Google Chrome,
+               Browser
+                                                  Microsoft Edge, or Mozilla Firefox
+
+                                         Internet connection for application and cloud database
+               Network
+                                                              connectivity
+
+           Test Accounts                        Administrator and Retail Staff accounts
+
+           Input Devices                                  Keyboard and mouse
+
+                                        Barcode scanner and receipt printer, if supported by the
+         Optional Hardware
+                                                          implementation
+
+                                      Sample products, categories, inventory quantities, customer
+               Test Data
+                                                   details, and sales transactions
+
+
+
+6.5 Functional Test Cases
+
+The following test cases are designed around the documented functions and modules of
+RetailSync. They describe the test scenarios, procedures, and expected results used to evaluate
+the application's functional behaviour.
+
+
+ Department of S&R CS, DR. MSBCU              53                                           2026-27
+  RetailSync
+
+
+6.5.1 Authentication Testing
+
+
+ Test ID Test Scenario                 Test Procedure                         Expected Result
+
+                             Enter valid administrator or retail User is authenticated and directed to the
+ TC-01      Valid login
+                                     staff credentials.                   appropriate dashboard.
+
+                             Enter an incorrect password with a Authentication fails and an appropriate
+ TC-02     Invalid login
+                                 registered email address.           error message is displayed.
+
+            Empty login       Submit the login form without     Required-field validation is displayed and
+ TC-03
+              fields         entering the required credentials.            login is prevented.
+
+                                                                      The corresponding user profile is
+              Profile
+ TC-04                          Log in using a valid account.      retrieved and displayed when access is
+             retrieval
+                                                                                 permitted.
+
+                                                                   The application identifies the assigned
+               Role            Log in using administrator and
+ TC-05                                                                 role correctly and provides the
+           identification           retail staff accounts.
+                                                                      appropriate access permissions.
+
+                             Attempt to access an
+           Unauthorized
+ TC-06                  administrator-only feature using a Access to the restricted feature is denied.
+              access
+                               retail staff account.
+
+
+
+6.5.2 Product and Category Management Testing
+
+This testing verifies the product and category management functions of RetailSync. It checks
+whether users can add, view, update, and delete product records, create categories, and validate
+product information.
+
+              Test
+ Test ID                           Test Procedure                          Expected Result
+            Scenario
+
+                            Enter valid product details and     The product is successfully added to the
+ TC-07     Add product
+                                   save the record.                            database.
+
+
+
+
+ Department of S&R CS, DR. MSBCU                    54                                            2026-27
+  RetailSync
+
+
+
+             View         Open the product management         The available product records are displayed
+ TC-08
+           products                  section.                                  correctly.
+
+                         Modify the details of an existing The updated product information is saved and
+ TC-09    Edit product
+                                    product.                               displayed.
+
+                                                                The product is removed or deactivated
+             Delete       Select an existing product and
+ TC-10                                                         according to the application's configured
+            product       perform the delete operation.
+                                                                              behaviour.
+
+                         Enter a valid category name and         The new product category is created
+ TC-11 Add category
+                                      save it.                              successfully.
+
+             Invalid        Submit a product form with
+                                                             Validation messages are displayed and invalid
+ TC-12      product          missing or invalid required
+                                                                          data is not saved.
+             details                  values.
+
+
+6.5.3 POS Billing Testing
+
+POS billing testing verifies the complete billing process, including product selection, quantity
+entry, bill calculation, stock availability, and transaction confirmation. It ensures that billing
+operations produce accurate results.
+
+ Test      Test
+                                Test Procedure                             Expected Result
+  ID     Scenario
+
+         Open POS        Open the POS billing interface
+ TC-13                                                      The billing interface is displayed successfully.
+          billing        using an authorized account.
+
+           Select      Search for and select an available     The selected product details and price are
+ TC-14
+          product                  product.                                  displayed.
+
+           Enter          Enter a valid quantity for a      The quantity is accepted and the item subtotal
+ TC-15
+          quantity            selected product.                         is calculated correctly.
+
+         Calculate       Add multiple products to the        The total bill amount is calculated correctly
+ TC-16
+            bill                 billing cart.              based on the selected products and quantities.
+
+
+
+
+ Department of S&R CS, DR. MSBCU                   55                                              2026-27
+  RetailSync
+
+
+
+         Insufficient    Attempt to add a quantity            The application prevents the invalid sale or
+ TC-17
+            stock     greater than the available stock.         displays an appropriate stock warning.
+
+         Complete       Review the cart and confirm the   The sales transaction is saved successfully and
+ TC-18
+          billing                transaction.                          the bill is generated.
+
+           Empty           Attempt to complete a bill         The application prevents submission and
+ TC-19
+         billing cart      without adding products.          displays an appropriate validation message.
+
+
+6.5.4 Inventory Management Testing
+
+Inventory management testing checks whether product stock quantities are displayed, added,
+reduced, and updated correctly. It also verifies stock validation and low-stock identification
+where implemented.
+
+ Test
+         Test Scenario               Test Procedure                           Expected Result
+  ID
+
+                            Open the inventory management          Available product stock quantities are
+ TC-20 View inventory
+                                        section.                            displayed correctly.
+
+                             Modify the stock quantity of an        The updated stock quantity is saved
+ TC-21    Update stock
+                                   existing product.                          successfully.
+
+                           Increase the quantity of an existing      The inventory quantity is updated
+ TC-22     Add stock
+                                        product.                                correctly.
+
+          Reduce stock        Complete a sales transaction        The corresponding inventory quantity is
+ TC-23
+            after sale       containing an available product.     reduced according to the sold quantity.
+
+                                View inventory containing         Applicable low-stock items are identified
+            Low-stock
+ TC-24                          products at or below the            or displayed with a warning, where
+          identification
+                               configured stock threshold.                     implemented.
+
+          Invalid stock       Enter a negative or otherwise         Validation prevents the invalid stock
+ TC-25
+            quantity             invalid stock quantity.                          update.
+
+
+
+
+ Department of S&R CS, DR. MSBCU                  56                                               2026-27
+  RetailSync
+
+
+
+6.5.5 Customer Management Testing
+
+Customer management testing verifies the operations related to storing, viewing, searching, and
+updating customer information. It also checks whether invalid or incomplete customer details are
+handled appropriately.
+
+ Test ID Test Scenario                  Test Procedure                          Expected Result
+
+                            Enter valid customer details and save the The customer information is stored
+ TC-26     Add customer
+                                             record.                            successfully.
+
+              View                                                       Existing customer records are
+ TC-27                      Open the customer management section.
+            customers                                                          displayed correctly.
+
+                                Modify the details of an existing      The updated customer information
+ TC-28     Edit customer
+                                          customer.                          is saved successfully.
+
+              Search        Search using an available customer name     Matching customer records are
+ TC-29
+             customer              or supported search field.                     displayed.
+
+              Invalid
+                            Submit the customer form with invalid or    Appropriate validation messages
+ TC-30       customer
+                                    missing required values.                    are displayed.
+              details
+
+
+6.5.6 Sales and Reports Testing
+
+Sales and reports testing verifies the retrieval of transaction records and the generation of sales
+and inventory reports. It also checks the accuracy of displayed information and report-export
+functionality where implemented.
+
+ Test ID    Test Scenario                Test Procedure                        Expected Result
+
+              View sales       Open the sales or transaction history      Previously recorded sales
+ TC-31
+             transactions                    section.                transactions are displayed correctly.
+
+           View transaction                                             The corresponding transaction
+ TC-32                      Select a recorded sales transaction.
+               details                                                      details are displayed.
+
+
+
+
+ Department of S&R CS, DR. MSBCU                   57                                             2026-27
+  RetailSync
+
+
+
+            Generate sales      Open the reports section and       The report is generated using the
+ TC-33
+               report             request a sales report.               available sales records.
+
+              Generate                                             Product and stock information is
+ TC-34                          Request an inventory report.
+           inventory report                                        displayed correctly in the report.
+
+                                                                    The report is generated in the
+                              Export a report using an available
+ TC-35      Export report                                            selected file format, where
+                                    PDF or Excel option.
+                                                                            implemented.
+
+
+Overall Testing Note: The above test cases describe the proposed functional testing procedures
+and expected results for RetailSync. Actual test results should be recorded after execution. A test
+case should be marked as passed only when the observed application behaviour matches its
+expected result. Features such as barcode scanning, receipt printing, low-stock notifications, and
+report exports should be tested only if they are supported by the completed implementation.
+
+6.6 Error Handling and Reliability
+
+Error handling is necessary to prevent unexpected failures from affecting the normal operation of
+an application.
+
+RetailSync performs several operations that may fail independently, including user
+authentication, database queries, product management, inventory updates, POS billing, sales
+transactions, and report generation.
+
+The implementation should handle these situations as follows:
+
+        Display understandable messages when authentication fails.
+        Handle database errors instead of assuming every request succeeds.
+        Validate product, category, and customer information before saving records.
+        Display appropriate messages when product or inventory operations fail.
+        Handle insufficient stock during POS billing.
+        Verify bill calculations before completing a sales transaction.
+        Report failures when saving sales transactions or updating inventory.
+        Prevent unauthorized operations through role-based access checks.
+        Handle report-generation and file-export errors appropriately.
+        Confirm that inventory quantities and sales records remain consistent after completed
+         transactions.
+
+
+ Department of S&R CS, DR. MSBCU                58                                           2026-27
+  RetailSync
+
+
+
+6.7 Limitations of Testing
+
+The effectiveness of the testing process depends on the range of scenarios executed and the
+environment in which they are tested.
+
+The principal limitations include:
+
+   1. Hardware Dependency: The performance of RetailSync may vary depending on the
+      computer specifications and the availability of optional devices such as barcode scanners
+      and receipt printers.
+   2. Network Dependency: Cloud database operations and application services require
+      appropriate network connectivity.
+   3. Browser Differences: Browser compatibility, rendering behaviour, and device
+      capabilities may vary across different browsers and operating systems.
+   4. Database Configuration: Application functionality and data security depend on
+      correctly configured database connections, authentication, and access policies.
+   5. Data Accuracy: Testing results depend on the quality and completeness of the sample
+      product, customer, inventory, and transaction data used during testing.
+   6. Test Coverage: A limited set of test cases cannot guarantee that every possible defect or
+      unexpected situation has been identified.
+   7. Performance Evaluation: Load and stress testing are required to establish how the
+      application behaves under large numbers of simultaneous users and transactions.
+   8. Hardware Integration: Barcode scanning and receipt printing require separate testing
+      with compatible hardware, where these features are implemented.
+
+
+
+
+ Department of S&R CS, DR. MSBCU             59                                         2026-27
+ RetailSync
+
+
+
+                                  CHAPTER 7
+                                   RESULTS
+7.1 Snapshots
+
+
+
+
+                                   7.1.1 Login page
+
+
+
+
+Department of S&R CS, DR. MSBCU        60             2026-27
+RetailSync
+
+
+
+
+                                  7.1.2 Admin Dashboard page
+
+
+
+
+                            7.1.3 Admin Dashboard page(Dark mode)
+
+
+Department of S&R CS, DR. MSBCU            61                       2026-27
+RetailSync
+
+
+
+
+                                   7.1.4 POS Billing Page
+
+
+
+
+                              7.1.5 POS Billing Page(Dark Mode)
+
+
+
+
+Department of S&R CS, DR. MSBCU            62                     2026-27
+RetailSync
+
+
+
+
+                                  7.1.6 Inventory Management page
+
+
+
+
+                                  7.1.7 Customer Management page
+
+
+Department of S&R CS, DR. MSBCU               63                    2026-27
+RetailSync
+
+
+
+
+                                     7.1.8 Sales History page
+
+
+
+
+                                  7.1.9 Cashier Management page
+
+
+Department of S&R CS, DR. MSBCU              64                   2026-27
+RetailSync
+
+
+
+
+                                  7.1.10 Manager Management page
+
+
+
+
+                                        7.1.11 Settings page
+
+
+Department of S&R CS, DR. MSBCU               65                   2026-27
+RetailSync
+
+
+
+
+                                  7.1.12 Final Printed Reciept
+
+
+
+
+Department of S&R CS, DR. MSBCU             66                   2026-27
+  RetailSync
+
+
+
+                                     CHAPTER 8
+                                     FUTURE SCOPE
+
+8.1 Future Enhancements
+
+The following enhancements could improve the functionality, usability, efficiency, and
+reliability of RetailSync in future versions.
+
+8.1.1 Advanced Sales Analytics
+
+Future versions could include advanced sales analytics to identify sales trends, best-selling
+products, seasonal demand, and revenue patterns. These insights could help retailers make better
+business decisions and improve sales performance.
+
+8.1.2 Barcode Scanning and Product Identification
+
+The system could be enhanced with improved barcode-scanning capabilities to identify products
+quickly during billing and inventory operations. This could reduce manual product entry,
+improve billing speed, and minimize data-entry errors.
+
+8.1.3 Supplier and Purchase Management
+
+A future version could introduce supplier management and purchase-order functionality.
+Retailers could maintain supplier details, record product purchases, track incoming stock, and
+manage supplier-related transactions within the application.
+
+8.1.4 Advanced Inventory Forecasting
+
+Inventory management could be improved with demand forecasting and automated stock
+recommendations. By analysing historical sales and inventory records, the system could help
+identify products that may require replenishment and reduce the possibility of stock shortages.
+
+8.1.5 Mobile-Friendly Interface
+
+The user interface could be further optimized for smartphones and tablets. A responsive mobile
+experience would allow administrators and retail staff to access product information, monitor
+inventory, review sales, and perform supported retail operations from different devices.
+
+
+ Department of S&R CS, DR. MSBCU              67                                         2026-27
+  RetailSync
+
+
+
+8.1.6 Enhanced Notifications
+
+Future versions could introduce improved notification facilities for low-stock products, unusual
+inventory changes, and important sales activities. Notifications could help users respond quickly
+to important retail operations.
+
+8.1.7 Multiple Store Management
+
+The application could be extended to support multiple retail branches from a centralized
+platform. Administrators could monitor branch-wise sales, inventory levels, product availability,
+and business performance.
+
+8.1.8 Improved Security and Data Backup
+
+Future development could include enhanced security mechanisms, automated database backups,
+audit logs, and improved recovery procedures. These features could help protect business
+information and improve data availability.
+
+Conclusion
+
+The project "RetailSync – Smart Retail and Point of Sale System" was designed to provide an
+integrated solution for managing retail operations through a centralized web-based application.
+The system combines user authentication, role-based access, product management, category
+management, POS billing, inventory tracking, customer management, sales transactions, and
+reporting facilities within a single platform.
+
+The application provides separate access and functionalities for administrators and retail staff.
+Administrators can manage products, categories, inventory, users, and business information
+according to their permissions. Retail staff can perform daily retail operations, process customer
+bills, access product information, and manage supported sales activities.
+
+One of the major features of RetailSync is its integrated Point of Sale (POS) billing functionality.
+It enables users to select products, enter quantities, calculate bill amounts, and record completed
+sales transactions. The inventory module supports stock monitoring and helps maintain updated
+product quantities based on recorded operations. Customer management and sales records further
+support the organization of retail information.
+
+The application is developed using modern web technologies, including React, JavaScript,
+HTML, CSS, and Vite for the frontend, Node.js and Express.js for backend services, and
+PostgreSQL through Supabase for database management. These technologies provide a
+
+ Department of S&R CS, DR. MSBCU               68                                         2026-27
+  RetailSync
+
+
+foundation for maintaining application functionality, managing retail data, and supporting future
+enhancements.
+
+Overall, RetailSync demonstrates how modern web technologies and database management can
+be integrated to simplify retail operations. The system aims to improve billing accuracy, organize
+inventory information, reduce manual work, and provide better access to sales records and
+reports. With further enhancements such as advanced analytics, barcode integration, supplier
+management, inventory forecasting, and multi-store support, RetailSync has the potential to
+develop into a more comprehensive retail business solution.
+
+
+REFERENCES
+   1. React. React Documentation – The Library for Web and Native User Interfaces.
+       Available at: https://react.dev/
+   2. MDN Web Docs. HTML: HyperText Markup Language. Available at:
+       https://developer.mozilla.org/en-US/docs/Web/HTML
+   3. MDN Web Docs. CSS: Cascading Style Sheets. Available at:
+       https://developer.mozilla.org/en-US/docs/Web/CSS
+   4. JavaScript. JavaScript Documentation – MDN Web Docs. Available at:
+       https://developer.mozilla.org/en-US/docs/Web/JavaScript
+   5. Vite. Vite Documentation – Next Generation Frontend Tooling. Available at:
+       https://vite.dev/guide/
+   6. Node.js. Node.js Documentation. Available at: https://nodejs.org/docs/latest/api/
+   7. Express.js. Express – Node.js Web Application Framework Documentation. Available
+       at: https://expressjs.com/
+   8. Supabase. Supabase Documentation: Database, Authentication, and Backend Services.
+       Available at: https://supabase.com/docs/
+   9. PostgreSQL Global Development Group. PostgreSQL Documentation. Available at:
+       https://www.postgresql.org/docs/
+   10. OpenAI. Codex Documentation – AI Coding Agent. Available at:
+       https://developers.openai.com/codex/
+   11. GitHub. GitHub Copilot Documentation – AI Pair Programmer. Available at:
+       https://docs.github.com/en/copilot
+
+
+
+                         ss
+
+
+
+
+ Department of S&R CS, DR. MSBCU              69                                        2026-27
+
